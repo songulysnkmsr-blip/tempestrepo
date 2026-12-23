@@ -6,10 +6,11 @@ Bu depo, **iOS Tachimanga** ve **Android Mihon / Tachiyomi** için çalışan ba
 
 | Site | Durum | Motor / Ayrıştırma |
 |---|---|---|
-| **Jura Tempest** (`https://juratempe.st`) | Aktif ✅ | SolidStart SSR + AVIF CDN desteği |
+| **Jura Tempest / Tempest Manga** (`https://mangatempest.com`) | Aktif ✅ | Next.js `/api/v1` REST API + Cursor sayfalama |
 | **Mangtto** (`https://mangtto.com`) | Aktif ✅ | Next.js JSON API (düzeltilmiş şema) |
 | **Ori Manga** (`https://orimanga.net`) | Aktif ✅ | WP REST API + WebP okuyucu |
 | **Gölge Bahçesi** (`https://golgebahcesi.com`) | Aktif ✅ | REST API + Kilit Filtreleme (yalnızca açık bölümler) |
+| **Merlin Scans** (`https://merlinscans.org`) | Aktif ✅ | WP REST API + HTML okuyucu |
 
 ---
 

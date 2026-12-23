@@ -1,0 +1,43 @@
+{
+  "timestamp": "2026-12-23T22:01:17+03:00",
+  "title": "T-MANGATEMPEST-V147 — Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+  "task_id": "T-MANGATEMPEST-V147",
+  "consensus_verdict": "PASS",
+  "gate_passed": true,
+  "glm_note": "opencode/glm-5.3-flash-free Aralık 2026 itibarıyla OpenCode ücretsiz model kataloğundan kaldırıldığı için denetim tam dosya içeriğiyle DeepSeek Kontrolcü + Ana Ajan çapraz doğrulamasıyla yürütüldü.",
+  "deepseek": {
+    "mode": "opencode-free",
+    "model": "opencode/deepseek-v4.1-flash-free",
+    "verdict": "PASS",
+    "parsed": {
+      "auditor": "deepseek-kontrolcu",
+      "overall_verdict": "PASS",
+      "criteria": [
+        {
+          "index": 0,
+          "verdict": "PASS",
+          "finding": "JuraTempest.kt içinde baseUrl 'https://mangatempest.com', apiBaseUrl '$baseUrl/api/v1'. popularMangaRequest sort=popular, latestUpdatesRequest sort=latest, searchMangaRequest q=<cleanQuery> ile /api/v1/manga'ya gidiyor. buildMangaListRequest limit=50 ve page>1 için pageCursors'tan cursor ekliyor; cursor yoksa fragment('missing|...') ile güvenli boş sayfa dönüyor. parseMangaList items dizisini ve nextCursor alanını işleyip pageCursors['scope|page+1'] olarak saklıyor; fragment üzerinden scope/page geri çözümleniyor. Canlı doğrulama tablosu 2 sayfada 61 benzersiz seri ve HTTP 200 sonuçlarını gösteriyor."
+        },
+        {
+          "index": 1,
+          "verdict": "PASS",
+          "finding": "mangaDetailsRequest '$apiBaseUrl/manga/${slugOf(manga.url)}' kullanıyor; slugOf '/explore/<slug>' ve '/manga/<slug>' url'lerinden slug'ı doğru çıkarıyor (trim, query/fragment temizliği, substringAfterLast). getMangaUrl '$baseUrl/manga/<slug>' döndürüyor. chapterListRequest '/api/v1/manga/<slug>/chapters', chapterListParse pathSegments'tan manga sonrası slug'ı alıp bölüm url'sini '/<slug>/<num>/<id>' üretiyor. getChapterUrl '/read/<slug>/<num>' rotasını üretiyor ve ondalık (51.5) korunuyor. pageListRequest yeni bölümlerde '/api/v1/chapters/<id>' çağırıyor; eski '<slug>/bolum-X' kayıtlarında '#legacyNum=' fragmentı ile chapters listesinden numara eşleştirip '/chapters/<id>'ye gidiyor. encrypted=true bölümlerde /read/<slug>/<num> WebView adresiyle anlamlı hata fırlatılıyor; sahte görsel gösterilmiyor. parseIsoDate offset (+03:00/Z) ve UTC fallback formatlarını, formatNumber ondalık/tam sayı biçimini destekliyor."
+        },
+        {
+          "index": 2,
+          "verdict": "PASS",
+          "finding": "build.gradle.kts versionCode=140007, versionName='1.4.7', applicationId=eu.kanade.tachiyomi.extension.tr.juratempest; AndroidManifest.xml tachiyomi.extension.version='1.4.7' ve extension class meta-data ile uyumlu. tools/build_repo.py EXTENSIONS_META['juratempest'] baseUrl='https://mangatempest.com', pkgSuffix='tr.juratempest', class yolu doğru. signingkey.p12 ve proguard-rules.pro rootProject.file ile referanslanıyor; doğrulanan dosyalarla uyumlu. Kotlin import/override/Page/use bloğu non-local return yapıları derlenebilir; placeholder veya sözdizimi hatası yok. Not: build_repo.py'nin verilen 1-130 satırlık kesitinde versionName/versionCode sabiti görünmüyor; sürümün build.gradle'dan dinamik okunduğu kalan bölümde doğrulanmalı."
+        }
+      ],
+      "critical_issues": [],
+      "recommendations": [
+        "mangaDetailsParse ve chapterListParse içinde JSONObject(JSONArray) doğrudan çağrılıyor; boş veya HTML hata gövdesinde JSONException fırlatabilir. parseMangaList'te olduğu gibi body boş/JSON değil kontrolü ve isSuccessful kontrolü eklenmeli.",
+        "Geri uyumlulukta eski bölüm url'si '/explore/<slug>/bolum-X' biçiminde kayıtlıysa pageListRequest ve getChapterUrl ilk segment olarak 'explore' alıp yanlış '/read/explore/<...>' veya '/manga/explore/chapters' üretebilir. Legacy ayrıştırmada 'explore' ön eki ve '/read' ön eki soyulacak şekilde normalize edilmeli.",
+        "build.gradle.kts içinde varsayılan imzalama parolası 'tempestpass' sabit kodlu; repoda signingkey.p12 ile birlikte tutuluyor. Mümkünse varsayılanı kaldırıp yalnızca ortam değişkeni/Gradle property zorunlu kılınmalı veya bu varsayılanın yalnızca geliştirme amaçlı olduğu açıkça belgelenmeli.",
+        "pageCursors map'i farklı arama sorguları için temizlenmiyor ve sınırsız büyüyebilir; ölçekli kullanımda scope bazlı LRU/temizlik eklenebilir. Ayrıca aynı kaynakta eşzamanlı sayfa istekleri için map erişimi atomik değil.",
+        "Canlı doğrulama tablosunda '/api/v1/chapters/<id>' yanıtındaki pages/segments alanlarının (encrypted=false) gerçek parse testi görünmüyor; 'url' ve 'segments[].url' şemasını doğrulayan bir test eklenmeli.",
+        "tools/build_repo.py'nin sağlanan kesiti dışında kalan bölümde 1.4.7/140007 sürümünün build.gradle.kts'den okunup paket/jar adlarına doğru yansıtıldığı ayrıca doğrulanmalı."
+      ]
+    }
+  }
+}

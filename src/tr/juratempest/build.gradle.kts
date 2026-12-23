@@ -12,18 +12,28 @@ android {
         applicationId = "eu.kanade.tachiyomi.extension.tr.juratempest"
         minSdk = 26
         targetSdk = 34
-        versionCode = 140006
-        versionName = "1.4.6"
+        versionCode = 140007
+        versionName = "1.4.7"
     }
+
+    val releaseKeyFile = rootProject.file("signingkey.p12")
+    val releaseStorePass = System.getenv("SIGNING_STORE_PASSWORD")
+        ?: (findProperty("signing.storePassword") as? String)
+        ?: "tempestpass"
+    val releaseKeyAlias = System.getenv("SIGNING_KEY_ALIAS")
+        ?: (findProperty("signing.keyAlias") as? String)
+        ?: "tempest"
+    val releaseKeyPass = System.getenv("SIGNING_KEY_PASSWORD")
+        ?: (findProperty("signing.keyPassword") as? String)
+        ?: releaseStorePass
 
     signingConfigs {
         create("release") {
-            val keyFile = rootProject.file("signingkey.p12")
-            if (keyFile.exists()) {
-                storeFile = keyFile
-                storePassword = "tempestpass"
-                keyAlias = "tempest"
-                keyPassword = "tempestpass"
+            if (releaseKeyFile.exists()) {
+                storeFile = releaseKeyFile
+                storePassword = releaseStorePass
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPass
                 storeType = "PKCS12"
             }
         }
@@ -31,7 +41,9 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (releaseKeyFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), rootProject.file("proguard-rules.pro"))
         }

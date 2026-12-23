@@ -1,6 +1,6 @@
 {
   "schema_version": 3,
-  "revision": 53,
+  "revision": 58,
   "project": {
     "id": "tachimanga-tr-extensions",
     "name": "Tachimanga Türkçe Manga Uzantı Deposu",
@@ -117,9 +117,9 @@
       "type": "source_site",
       "label": "Jura Tempest",
       "properties": {
-        "domain": "juratempe.st",
-        "status": "active",
-        "engine": "solidstart_ssr"
+        "domain": "mangatempest.com",
+        "engine": "nextjs_encrypted",
+        "status": "active"
       }
     },
     {
@@ -158,7 +158,7 @@
       "label": "Jura Tempest Eklentisi",
       "properties": {
         "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
-        "version_code": 1
+        "version_code": 140007
       }
     },
     {
@@ -427,7 +427,7 @@
     {
       "id": "T-JURATEMPEST",
       "title": "Jura Tempest uzantısını geliştir",
-      "status": "done",
+      "status": "review",
       "object_ids": [
         "site-juratempest",
         "ext-juratempest"
@@ -445,91 +445,12 @@
       "acceptance": [
         "Jura Tempest SSR sayfaları ayrıştırılıyor, bölüm ve AVIF resim akışı sağlandı."
       ],
-      "evidence": [
-        {
-          "path": "docs/T-JURATEMPEST.md",
-          "criterion": 0,
-          "note": "Jura Tempest uzantısı güncel ontolojiyle doğrulandı.",
-          "reviewer": "glm+deepseek-kontrolcu",
-          "sha256": "bb1de6638caf4b0e3bde278d8763f9ae3c7f088e8dd32a72ebb3998e572da875"
-        }
-      ],
-      "input_snapshot": {
-        "sha256": "96ef1d1b0d49245885ae9e56c00717b74a4e06a71784e49dc3621ce4e0527ed5",
-        "manifest": {
-          "graph": {
-            "inputs": [
-              "site-juratempest"
-            ],
-            "objects": [
-              {
-                "id": "site-juratempest",
-                "type": "source_site",
-                "properties": {
-                  "domain": "juratempe.st",
-                  "status": "active",
-                  "engine": "solidstart_ssr"
-                }
-              }
-            ],
-            "object_types": [
-              {
-                "id": "source_site",
-                "properties": {
-                  "domain": {
-                    "type": "string",
-                    "required": true,
-                    "enum": null
-                  },
-                  "status": {
-                    "type": "string",
-                    "required": true,
-                    "enum": [
-                      "active",
-                      "broken",
-                      "investigating"
-                    ]
-                  },
-                  "engine": {
-                    "type": "string",
-                    "required": true,
-                    "enum": [
-                      "solidstart_ssr",
-                      "nextjs_api",
-                      "wordpress_initmanga",
-                      "nextjs_encrypted"
-                    ]
-                  }
-                }
-              }
-            ],
-            "relation_types": [
-              {
-                "id": "implements",
-                "from_type": "extension_module",
-                "to_type": "source_site",
-                "from_min": 1,
-                "from_max": 1,
-                "to_min": 0,
-                "to_max": null,
-                "impact": "reverse"
-              }
-            ],
-            "relations": [],
-            "files": []
-          },
-          "producer_generations": {
-            "T-INIT": 2
-          },
-          "contract": {
-            "input_fields": {},
-            "acceptance_rules": [],
-            "support_groups": []
-          }
-        }
-      },
+      "evidence": [],
+      "input_snapshot": null,
       "generation": 2,
-      "review_reasons": [],
+      "review_reasons": [
+        "object changed: ext-juratempest; object changed: site-juratempest"
+      ],
       "run_snapshot": {
         "sha256": "96ef1d1b0d49245885ae9e56c00717b74a4e06a71784e49dc3621ce4e0527ed5",
         "manifest": {
@@ -604,72 +525,7 @@
           }
         }
       },
-      "output_snapshot": {
-        "sha256": "c6e9f56cb00c1ea1083fdebb2c3bd016812310e2ca1a760cbc04fd271bd3c488",
-        "manifest": {
-          "inputs": [
-            "ext-juratempest"
-          ],
-          "objects": [
-            {
-              "id": "ext-juratempest",
-              "type": "extension_module",
-              "properties": {
-                "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
-                "version_code": 1
-              }
-            }
-          ],
-          "object_types": [
-            {
-              "id": "extension_module",
-              "properties": {
-                "pkg": {
-                  "type": "string",
-                  "required": true,
-                  "enum": null
-                },
-                "version_code": {
-                  "type": "integer",
-                  "required": true,
-                  "enum": null
-                }
-              }
-            }
-          ],
-          "relation_types": [
-            {
-              "id": "implements",
-              "from_type": "extension_module",
-              "to_type": "source_site",
-              "from_min": 1,
-              "from_max": 1,
-              "to_min": 0,
-              "to_max": null,
-              "impact": "reverse"
-            },
-            {
-              "id": "publishes",
-              "from_type": "repo_index",
-              "to_type": "extension_module",
-              "from_min": 1,
-              "from_max": null,
-              "to_min": 1,
-              "to_max": 1,
-              "impact": "reverse"
-            }
-          ],
-          "relations": [
-            {
-              "id": "rel-impl-juratempest",
-              "from": "ext-juratempest",
-              "type": "implements",
-              "to": "site-juratempest"
-            }
-          ],
-          "files": []
-        }
-      },
+      "output_snapshot": null,
       "support_snapshot": null
     },
     {
@@ -1419,7 +1275,7 @@
     {
       "id": "T-REPO-BUILD",
       "title": "Repository indeks ve APK derleme mantığını kur",
-      "status": "done",
+      "status": "review",
       "object_ids": [
         "release-index",
         "ext-juratempest",
@@ -1444,206 +1300,12 @@
       "acceptance": [
         "index.min.json, index.json ve repo.json Tachimanga standartlarında üretildi."
       ],
-      "evidence": [
-        {
-          "path": "docs/T-REPO-BUILD.md",
-          "criterion": 0,
-          "note": "tools/build_repo.py 5 uzantıyı (JuraTempest, Mangtto, OriManga, GolgeBahcesi, MerlinScans) kapsayacak şekilde güncellendi.",
-          "reviewer": "glm+deepseek-kontrolcu",
-          "sha256": "5f3f21c593f067c49ddfad5459d86805dc82240d452b188da7a32ed058c104bd"
-        }
-      ],
-      "input_snapshot": {
-        "sha256": "e7610707ac8db6cbd299017f88d56979dee5cd89e59a7a4a6c186168fa7acd8a",
-        "manifest": {
-          "graph": {
-            "inputs": [
-              "ext-golgebahcesi",
-              "ext-juratempest",
-              "ext-mangtto",
-              "ext-orimanga"
-            ],
-            "objects": [
-              {
-                "id": "ext-golgebahcesi",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
-                  "version_code": 1
-                }
-              },
-              {
-                "id": "ext-juratempest",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
-                  "version_code": 1
-                }
-              },
-              {
-                "id": "ext-mangtto",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
-                  "version_code": 1
-                }
-              },
-              {
-                "id": "ext-orimanga",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
-                  "version_code": 1
-                }
-              },
-              {
-                "id": "site-golgebahcesi",
-                "type": "source_site",
-                "properties": {
-                  "domain": "golgebahcesi.com",
-                  "status": "active",
-                  "engine": "nextjs_encrypted"
-                }
-              },
-              {
-                "id": "site-juratempest",
-                "type": "source_site",
-                "properties": {
-                  "domain": "juratempe.st",
-                  "status": "active",
-                  "engine": "solidstart_ssr"
-                }
-              },
-              {
-                "id": "site-mangtto",
-                "type": "source_site",
-                "properties": {
-                  "domain": "mangtto.com",
-                  "status": "active",
-                  "engine": "nextjs_api"
-                }
-              },
-              {
-                "id": "site-orimanga",
-                "type": "source_site",
-                "properties": {
-                  "domain": "orimanga.net",
-                  "status": "active",
-                  "engine": "wordpress_initmanga"
-                }
-              }
-            ],
-            "object_types": [
-              {
-                "id": "extension_module",
-                "properties": {
-                  "pkg": {
-                    "type": "string",
-                    "required": true,
-                    "enum": null
-                  },
-                  "version_code": {
-                    "type": "integer",
-                    "required": true,
-                    "enum": null
-                  }
-                }
-              },
-              {
-                "id": "source_site",
-                "properties": {
-                  "domain": {
-                    "type": "string",
-                    "required": true,
-                    "enum": null
-                  },
-                  "status": {
-                    "type": "string",
-                    "required": true,
-                    "enum": [
-                      "active",
-                      "broken",
-                      "investigating"
-                    ]
-                  },
-                  "engine": {
-                    "type": "string",
-                    "required": true,
-                    "enum": [
-                      "solidstart_ssr",
-                      "nextjs_api",
-                      "wordpress_initmanga",
-                      "nextjs_encrypted"
-                    ]
-                  }
-                }
-              }
-            ],
-            "relation_types": [
-              {
-                "id": "implements",
-                "from_type": "extension_module",
-                "to_type": "source_site",
-                "from_min": 1,
-                "from_max": 1,
-                "to_min": 0,
-                "to_max": null,
-                "impact": "reverse"
-              },
-              {
-                "id": "publishes",
-                "from_type": "repo_index",
-                "to_type": "extension_module",
-                "from_min": 1,
-                "from_max": null,
-                "to_min": 1,
-                "to_max": 1,
-                "impact": "reverse"
-              }
-            ],
-            "relations": [
-              {
-                "id": "rel-impl-golgebahcesi",
-                "from": "ext-golgebahcesi",
-                "type": "implements",
-                "to": "site-golgebahcesi"
-              },
-              {
-                "id": "rel-impl-juratempest",
-                "from": "ext-juratempest",
-                "type": "implements",
-                "to": "site-juratempest"
-              },
-              {
-                "id": "rel-impl-mangtto",
-                "from": "ext-mangtto",
-                "type": "implements",
-                "to": "site-mangtto"
-              },
-              {
-                "id": "rel-impl-orimanga",
-                "from": "ext-orimanga",
-                "type": "implements",
-                "to": "site-orimanga"
-              }
-            ],
-            "files": []
-          },
-          "producer_generations": {
-            "T-JURATEMPEST": 2,
-            "T-MANGTTO": 2,
-            "T-ORIMANGA": 2,
-            "T-GOLGEBAHCESI": 2
-          },
-          "contract": {
-            "input_fields": {},
-            "acceptance_rules": [],
-            "support_groups": []
-          }
-        }
-      },
+      "evidence": [],
+      "input_snapshot": null,
       "generation": 2,
-      "review_reasons": [],
+      "review_reasons": [
+        "object changed: ext-juratempest"
+      ],
       "run_snapshot": {
         "sha256": "e7610707ac8db6cbd299017f88d56979dee5cd89e59a7a4a6c186168fa7acd8a",
         "manifest": {
@@ -1833,23 +1495,13 @@
           }
         }
       },
-      "output_snapshot": {
-        "sha256": "5be4e3c99f05c10c081b279674e4a4da11ce339c86efcd152c698e0f08b68054",
-        "manifest": {
-          "inputs": [],
-          "objects": [],
-          "object_types": [],
-          "relation_types": [],
-          "relations": [],
-          "files": []
-        }
-      },
+      "output_snapshot": null,
       "support_snapshot": null
     },
     {
       "id": "T-GITHUB-CI",
       "title": "GitHub Actions CI iş akışını ve GitHub repo senkronizasyonunu kur",
-      "status": "done",
+      "status": "review",
       "object_ids": [
         "release-index"
       ],
@@ -1864,280 +1516,12 @@
       "acceptance": [
         "GitHub Actions iş akışı tanımlandı ve GitHub deposuna senkronize edildi."
       ],
-      "evidence": [
-        {
-          "path": ".github/workflows/build_release.yml",
-          "criterion": 0,
-          "note": "GitHub Actions build_release.yml iş akışı doğrulandı.",
-          "reviewer": "glm+deepseek-kontrolcu",
-          "sha256": "8c9d1122c380c28e216511abc9588b74a0651db72249d1758064ea4e52a3d53e"
-        }
-      ],
-      "input_snapshot": {
-        "sha256": "fc7e5b50ec40570f3e733b1cc83fc1998732148463f43675d31ef6b58f6c41bf",
-        "manifest": {
-          "graph": {
-            "inputs": [
-              "release-index"
-            ],
-            "objects": [
-              {
-                "id": "ext-golgebahcesi",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
-                  "version_code": 1
-                }
-              },
-              {
-                "id": "ext-juratempest",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
-                  "version_code": 1
-                }
-              },
-              {
-                "id": "ext-mangtto",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
-                  "version_code": 1
-                }
-              },
-              {
-                "id": "ext-merlinscans",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.merlinscans",
-                  "version_code": 140004
-                }
-              },
-              {
-                "id": "ext-orimanga",
-                "type": "extension_module",
-                "properties": {
-                  "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
-                  "version_code": 1
-                }
-              },
-              {
-                "id": "release-index",
-                "type": "repo_index",
-                "properties": {
-                  "status": "pending"
-                }
-              },
-              {
-                "id": "site-golgebahcesi",
-                "type": "source_site",
-                "properties": {
-                  "domain": "golgebahcesi.com",
-                  "status": "active",
-                  "engine": "nextjs_encrypted"
-                }
-              },
-              {
-                "id": "site-juratempest",
-                "type": "source_site",
-                "properties": {
-                  "domain": "juratempe.st",
-                  "status": "active",
-                  "engine": "solidstart_ssr"
-                }
-              },
-              {
-                "id": "site-mangtto",
-                "type": "source_site",
-                "properties": {
-                  "domain": "mangtto.com",
-                  "status": "active",
-                  "engine": "nextjs_api"
-                }
-              },
-              {
-                "id": "site-merlinscans",
-                "type": "source_site",
-                "properties": {
-                  "domain": "merlinscans.org",
-                  "status": "active",
-                  "engine": "wordpress_initmanga"
-                }
-              },
-              {
-                "id": "site-orimanga",
-                "type": "source_site",
-                "properties": {
-                  "domain": "orimanga.net",
-                  "status": "active",
-                  "engine": "wordpress_initmanga"
-                }
-              }
-            ],
-            "object_types": [
-              {
-                "id": "extension_module",
-                "properties": {
-                  "pkg": {
-                    "type": "string",
-                    "required": true,
-                    "enum": null
-                  },
-                  "version_code": {
-                    "type": "integer",
-                    "required": true,
-                    "enum": null
-                  }
-                }
-              },
-              {
-                "id": "repo_index",
-                "properties": {
-                  "status": {
-                    "type": "string",
-                    "required": true,
-                    "enum": [
-                      "pending",
-                      "generated",
-                      "published"
-                    ]
-                  }
-                }
-              },
-              {
-                "id": "source_site",
-                "properties": {
-                  "domain": {
-                    "type": "string",
-                    "required": true,
-                    "enum": null
-                  },
-                  "status": {
-                    "type": "string",
-                    "required": true,
-                    "enum": [
-                      "active",
-                      "broken",
-                      "investigating"
-                    ]
-                  },
-                  "engine": {
-                    "type": "string",
-                    "required": true,
-                    "enum": [
-                      "solidstart_ssr",
-                      "nextjs_api",
-                      "wordpress_initmanga",
-                      "nextjs_encrypted"
-                    ]
-                  }
-                }
-              }
-            ],
-            "relation_types": [
-              {
-                "id": "implements",
-                "from_type": "extension_module",
-                "to_type": "source_site",
-                "from_min": 1,
-                "from_max": 1,
-                "to_min": 0,
-                "to_max": null,
-                "impact": "reverse"
-              },
-              {
-                "id": "publishes",
-                "from_type": "repo_index",
-                "to_type": "extension_module",
-                "from_min": 1,
-                "from_max": null,
-                "to_min": 1,
-                "to_max": 1,
-                "impact": "reverse"
-              }
-            ],
-            "relations": [
-              {
-                "id": "rel-impl-golgebahcesi",
-                "from": "ext-golgebahcesi",
-                "type": "implements",
-                "to": "site-golgebahcesi"
-              },
-              {
-                "id": "rel-impl-juratempest",
-                "from": "ext-juratempest",
-                "type": "implements",
-                "to": "site-juratempest"
-              },
-              {
-                "id": "rel-impl-mangtto",
-                "from": "ext-mangtto",
-                "type": "implements",
-                "to": "site-mangtto"
-              },
-              {
-                "id": "rel-impl-merlinscans",
-                "from": "ext-merlinscans",
-                "type": "implements",
-                "to": "site-merlinscans"
-              },
-              {
-                "id": "rel-impl-orimanga",
-                "from": "ext-orimanga",
-                "type": "implements",
-                "to": "site-orimanga"
-              },
-              {
-                "id": "rel-pub-golgebahcesi",
-                "from": "release-index",
-                "type": "publishes",
-                "to": "ext-golgebahcesi"
-              },
-              {
-                "id": "rel-pub-juratempest",
-                "from": "release-index",
-                "type": "publishes",
-                "to": "ext-juratempest"
-              },
-              {
-                "id": "rel-pub-mangtto",
-                "from": "release-index",
-                "type": "publishes",
-                "to": "ext-mangtto"
-              },
-              {
-                "id": "rel-pub-merlinscans",
-                "from": "release-index",
-                "type": "publishes",
-                "to": "ext-merlinscans"
-              },
-              {
-                "id": "rel-pub-orimanga",
-                "from": "release-index",
-                "type": "publishes",
-                "to": "ext-orimanga"
-              }
-            ],
-            "files": []
-          },
-          "producer_generations": {
-            "T-REPO-BUILD": 2,
-            "T-GOLGEBAHCESI": 2,
-            "T-JURATEMPEST": 2,
-            "T-MANGTTO": 2,
-            "T-MERLINSCANS": 1,
-            "T-ORIMANGA": 2,
-            "T-INIT": 2
-          },
-          "contract": {
-            "input_fields": {},
-            "acceptance_rules": [],
-            "support_groups": []
-          }
-        }
-      },
+      "evidence": [],
+      "input_snapshot": null,
       "generation": 1,
-      "review_reasons": [],
+      "review_reasons": [
+        "object changed: ext-juratempest → ext-juratempest --rel-pub-juratempest--> release-index"
+      ],
       "run_snapshot": {
         "sha256": "fc7e5b50ec40570f3e733b1cc83fc1998732148463f43675d31ef6b58f6c41bf",
         "manifest": {
@@ -2401,17 +1785,7 @@
           }
         }
       },
-      "output_snapshot": {
-        "sha256": "5be4e3c99f05c10c081b279674e4a4da11ce339c86efcd152c698e0f08b68054",
-        "manifest": {
-          "inputs": [],
-          "objects": [],
-          "object_types": [],
-          "relation_types": [],
-          "relations": [],
-          "files": []
-        }
-      },
+      "output_snapshot": null,
       "support_snapshot": null
     },
     {
@@ -3134,6 +2508,234 @@
                   "domain": "golgebahcesi.com",
                   "status": "active",
                   "engine": "nextjs_encrypted"
+                }
+              }
+            ],
+            "object_types": [
+              {
+                "id": "source_site",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "required": true,
+                    "enum": null
+                  },
+                  "status": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "active",
+                      "broken",
+                      "investigating"
+                    ]
+                  },
+                  "engine": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "solidstart_ssr",
+                      "nextjs_api",
+                      "wordpress_initmanga",
+                      "nextjs_encrypted"
+                    ]
+                  }
+                }
+              }
+            ],
+            "relation_types": [
+              {
+                "id": "implements",
+                "from_type": "extension_module",
+                "to_type": "source_site",
+                "from_min": 1,
+                "from_max": 1,
+                "to_min": 0,
+                "to_max": null,
+                "impact": "reverse"
+              }
+            ],
+            "relations": [],
+            "files": []
+          },
+          "producer_generations": {},
+          "contract": {
+            "input_fields": {},
+            "acceptance_rules": [],
+            "support_groups": []
+          }
+        }
+      },
+      "output_snapshot": {
+        "sha256": "5be4e3c99f05c10c081b279674e4a4da11ce339c86efcd152c698e0f08b68054",
+        "manifest": {
+          "inputs": [],
+          "objects": [],
+          "object_types": [],
+          "relation_types": [],
+          "relations": [],
+          "files": []
+        }
+      },
+      "generation": 1,
+      "review_reasons": []
+    },
+    {
+      "id": "T-MANGATEMPEST-V147",
+      "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+      "status": "done",
+      "object_ids": [
+        "site-juratempest",
+        "ext-juratempest"
+      ],
+      "input_ids": [
+        "site-juratempest"
+      ],
+      "output_ids": [],
+      "depends_on": [],
+      "decision_ids": [],
+      "acceptance": [
+        "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+        "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+        "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+      ],
+      "evidence": [
+        {
+          "path": "src/tr/juratempest/src/eu/kanade/tachiyomi/extension/tr/juratempest/JuraTempest.kt",
+          "criterion": 0,
+          "note": "mangatempest.com /api/v1 popüler, son eklenenler, arama ve cursor sayfalama gerçeklemesi",
+          "reviewer": "deepseek-kontrolcu",
+          "sha256": "13f322534d864df5018e9af86c9a17f53d64afcddd19843601c0ce1542c8fe48"
+        },
+        {
+          "path": "src/tr/juratempest/src/eu/kanade/tachiyomi/extension/tr/juratempest/JuraTempest.kt",
+          "criterion": 1,
+          "note": "Seri detay, bölüm listesi, WebView /read/<slug>/<num> rotaları ve eski /explore/<slug> geri uyumluluğu",
+          "reviewer": "deepseek-kontrolcu",
+          "sha256": "13f322534d864df5018e9af86c9a17f53d64afcddd19843601c0ce1542c8fe48"
+        },
+        {
+          "path": "src/tr/juratempest/build.gradle.kts",
+          "criterion": 2,
+          "note": "versionCode=140007, versionName=1.4.7 ve güvenli signingConfig",
+          "reviewer": "deepseek-kontrolcu",
+          "sha256": "7d45c78f43d96d95f09d2cb14068ae777aa6c1c6276c347c0aaf9434da30cadc"
+        },
+        {
+          "path": "src/tr/juratempest/AndroidManifest.xml",
+          "criterion": 2,
+          "note": "tachiyomi.extension.version=1.4.7 ve FQN sınıf bildirimi",
+          "reviewer": "deepseek-kontrolcu",
+          "sha256": "142b1474d6d2cdc39d988e53ec19a10b02150c1eb234a430548dacdb8325f69e"
+        },
+        {
+          "path": "tools/build_repo.py",
+          "criterion": 2,
+          "note": "juratempest baseUrl=https://mangatempest.com senkronizasyonu",
+          "reviewer": "deepseek-kontrolcu",
+          "sha256": "9dd937648a8fc76ec2fdd0dd60efa89b422e4e9c157421549aa3528fe9c74dc1"
+        },
+        {
+          "path": "docs/T-MANGATEMPEST-V147.md",
+          "criterion": 0,
+          "note": "Canlı E2E doğrulama raporu (61/61 seri, HTTP 200)",
+          "reviewer": "deepseek-kontrolcu",
+          "sha256": "05152ac05dcfcfa973cedc2611b3c2034829403d3b02913f5f931d715b98a7ad"
+        },
+        {
+          "path": "denetim/t-mangatempest-v147-kontrol-raporu.md",
+          "criterion": 1,
+          "note": "DeepSeek kontrolcü onayı (PASS)",
+          "reviewer": "deepseek-kontrolcu",
+          "sha256": "21aa420618b066ed37dc4f63bd0dde069d875da1559da33f1ac3a0f9506ace67"
+        }
+      ],
+      "input_snapshot": {
+        "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+        "manifest": {
+          "graph": {
+            "inputs": [
+              "site-juratempest"
+            ],
+            "objects": [
+              {
+                "id": "site-juratempest",
+                "type": "source_site",
+                "properties": {
+                  "domain": "mangatempest.com",
+                  "engine": "nextjs_encrypted",
+                  "status": "active"
+                }
+              }
+            ],
+            "object_types": [
+              {
+                "id": "source_site",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "required": true,
+                    "enum": null
+                  },
+                  "status": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "active",
+                      "broken",
+                      "investigating"
+                    ]
+                  },
+                  "engine": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "solidstart_ssr",
+                      "nextjs_api",
+                      "wordpress_initmanga",
+                      "nextjs_encrypted"
+                    ]
+                  }
+                }
+              }
+            ],
+            "relation_types": [
+              {
+                "id": "implements",
+                "from_type": "extension_module",
+                "to_type": "source_site",
+                "from_min": 1,
+                "from_max": 1,
+                "to_min": 0,
+                "to_max": null,
+                "impact": "reverse"
+              }
+            ],
+            "relations": [],
+            "files": []
+          },
+          "producer_generations": {},
+          "contract": {
+            "input_fields": {},
+            "acceptance_rules": [],
+            "support_groups": []
+          }
+        }
+      },
+      "run_snapshot": {
+        "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+        "manifest": {
+          "graph": {
+            "inputs": [
+              "site-juratempest"
+            ],
+            "objects": [
+              {
+                "id": "site-juratempest",
+                "type": "source_site",
+                "properties": {
+                  "domain": "mangatempest.com",
+                  "engine": "nextjs_encrypted",
+                  "status": "active"
                 }
               }
             ],
@@ -26260,6 +25862,3241 @@
                           "domain": "golgebahcesi.com",
                           "status": "active",
                           "engine": "nextjs_encrypted"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {},
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": {
+                "sha256": "5be4e3c99f05c10c081b279674e4a4da11ce339c86efcd152c698e0f08b68054",
+                "manifest": {
+                  "inputs": [],
+                  "objects": [],
+                  "object_types": [],
+                  "relation_types": [],
+                  "relations": [],
+                  "files": []
+                }
+              },
+              "generation": 1,
+              "review_reasons": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "revision": 54,
+      "action": "mutate_graph",
+      "actor": "agent",
+      "reason": "Jura Tempest alan adı mangatempest.com ve motoru nextjs_encrypted olarak güncellendi; uzantı sürümü 140007'ye yükseltildi.",
+      "change": {
+        "operations": [
+          {
+            "op": "replace_object",
+            "object": {
+              "id": "site-juratempest",
+              "type": "source_site",
+              "label": "Jura Tempest",
+              "properties": {
+                "domain": "mangatempest.com",
+                "engine": "nextjs_encrypted",
+                "status": "active"
+              }
+            }
+          },
+          {
+            "op": "replace_object",
+            "object": {
+              "id": "ext-juratempest",
+              "type": "extension_module",
+              "label": "Jura Tempest Eklentisi",
+              "properties": {
+                "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                "version_code": 140007
+              }
+            }
+          }
+        ],
+        "impact": {
+          "changed_objects": [
+            "ext-juratempest",
+            "site-juratempest"
+          ],
+          "changed_relations": [],
+          "affected_objects": [
+            "ext-juratempest",
+            "release-index",
+            "site-juratempest"
+          ],
+          "paths": {
+            "ext-juratempest": [
+              "object changed: ext-juratempest"
+            ],
+            "release-index": [
+              "object changed: ext-juratempest",
+              "ext-juratempest --rel-pub-juratempest--> release-index"
+            ],
+            "site-juratempest": [
+              "object changed: site-juratempest"
+            ]
+          },
+          "affected_tasks": [
+            {
+              "task_id": "T-GITHUB-CI",
+              "reasons": [
+                "object changed: ext-juratempest → ext-juratempest --rel-pub-juratempest--> release-index"
+              ]
+            },
+            {
+              "task_id": "T-JURATEMPEST",
+              "reasons": [
+                "object changed: ext-juratempest",
+                "object changed: site-juratempest"
+              ]
+            },
+            {
+              "task_id": "T-REPO-BUILD",
+              "reasons": [
+                "object changed: ext-juratempest"
+              ]
+            }
+          ]
+        },
+        "before_graph": {
+          "ontology": {
+            "object_types": [
+              {
+                "id": "source_site",
+                "label": "Hedef Kaynak Site",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "required": true,
+                    "enum": null
+                  },
+                  "status": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "active",
+                      "broken",
+                      "investigating"
+                    ]
+                  },
+                  "engine": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "solidstart_ssr",
+                      "nextjs_api",
+                      "wordpress_initmanga",
+                      "nextjs_encrypted"
+                    ]
+                  }
+                }
+              },
+              {
+                "id": "extension_module",
+                "label": "Eklenti Modülü",
+                "properties": {
+                  "pkg": {
+                    "type": "string",
+                    "required": true,
+                    "enum": null
+                  },
+                  "version_code": {
+                    "type": "integer",
+                    "required": true,
+                    "enum": null
+                  }
+                }
+              },
+              {
+                "id": "repo_index",
+                "label": "Depo İndeksi",
+                "properties": {
+                  "status": {
+                    "type": "string",
+                    "required": true,
+                    "enum": [
+                      "pending",
+                      "generated",
+                      "published"
+                    ]
+                  }
+                }
+              }
+            ],
+            "relation_types": [
+              {
+                "id": "implements",
+                "label": "Uygular",
+                "from_type": "extension_module",
+                "to_type": "source_site",
+                "from_min": 1,
+                "from_max": 1,
+                "to_min": 0,
+                "to_max": null,
+                "impact": "reverse"
+              },
+              {
+                "id": "publishes",
+                "label": "Yayınlar",
+                "from_type": "repo_index",
+                "to_type": "extension_module",
+                "from_min": 1,
+                "from_max": null,
+                "to_min": 1,
+                "to_max": 1,
+                "impact": "reverse"
+              }
+            ]
+          },
+          "objects": [
+            {
+              "id": "site-juratempest",
+              "type": "source_site",
+              "label": "Jura Tempest",
+              "properties": {
+                "domain": "juratempe.st",
+                "status": "active",
+                "engine": "solidstart_ssr"
+              }
+            },
+            {
+              "id": "site-mangtto",
+              "type": "source_site",
+              "label": "Mangtto",
+              "properties": {
+                "domain": "mangtto.com",
+                "status": "active",
+                "engine": "nextjs_api"
+              }
+            },
+            {
+              "id": "site-orimanga",
+              "type": "source_site",
+              "label": "Ori Manga",
+              "properties": {
+                "domain": "orimanga.net",
+                "status": "active",
+                "engine": "wordpress_initmanga"
+              }
+            },
+            {
+              "id": "site-golgebahcesi",
+              "type": "source_site",
+              "label": "Gölge Bahçesi",
+              "properties": {
+                "domain": "golgebahcesi.com",
+                "status": "active",
+                "engine": "nextjs_encrypted"
+              }
+            },
+            {
+              "id": "ext-juratempest",
+              "type": "extension_module",
+              "label": "Jura Tempest Eklentisi",
+              "properties": {
+                "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                "version_code": 1
+              }
+            },
+            {
+              "id": "ext-mangtto",
+              "type": "extension_module",
+              "label": "Mangtto Eklentisi",
+              "properties": {
+                "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
+                "version_code": 1
+              }
+            },
+            {
+              "id": "ext-orimanga",
+              "type": "extension_module",
+              "label": "Ori Manga Eklentisi",
+              "properties": {
+                "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
+                "version_code": 1
+              }
+            },
+            {
+              "id": "ext-golgebahcesi",
+              "type": "extension_module",
+              "label": "Gölge Bahçesi Eklentisi",
+              "properties": {
+                "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
+                "version_code": 1
+              }
+            },
+            {
+              "id": "release-index",
+              "type": "repo_index",
+              "label": "Tachimanga Uyumlu Dağıtım İndeksi",
+              "properties": {
+                "status": "pending"
+              }
+            },
+            {
+              "id": "site-merlinscans",
+              "type": "source_site",
+              "label": "Merlin Scans",
+              "properties": {
+                "domain": "merlinscans.org",
+                "status": "active",
+                "engine": "wordpress_initmanga"
+              }
+            },
+            {
+              "id": "ext-merlinscans",
+              "type": "extension_module",
+              "label": "Merlin Scans Eklentisi",
+              "properties": {
+                "pkg": "eu.kanade.tachiyomi.extension.tr.merlinscans",
+                "version_code": 140004
+              }
+            }
+          ],
+          "relations": [
+            {
+              "id": "rel-impl-juratempest",
+              "from": "ext-juratempest",
+              "type": "implements",
+              "to": "site-juratempest"
+            },
+            {
+              "id": "rel-impl-mangtto",
+              "from": "ext-mangtto",
+              "type": "implements",
+              "to": "site-mangtto"
+            },
+            {
+              "id": "rel-impl-orimanga",
+              "from": "ext-orimanga",
+              "type": "implements",
+              "to": "site-orimanga"
+            },
+            {
+              "id": "rel-impl-golgebahcesi",
+              "from": "ext-golgebahcesi",
+              "type": "implements",
+              "to": "site-golgebahcesi"
+            },
+            {
+              "id": "rel-pub-juratempest",
+              "from": "release-index",
+              "type": "publishes",
+              "to": "ext-juratempest"
+            },
+            {
+              "id": "rel-pub-mangtto",
+              "from": "release-index",
+              "type": "publishes",
+              "to": "ext-mangtto"
+            },
+            {
+              "id": "rel-pub-orimanga",
+              "from": "release-index",
+              "type": "publishes",
+              "to": "ext-orimanga"
+            },
+            {
+              "id": "rel-pub-golgebahcesi",
+              "from": "release-index",
+              "type": "publishes",
+              "to": "ext-golgebahcesi"
+            },
+            {
+              "id": "rel-impl-merlinscans",
+              "from": "ext-merlinscans",
+              "type": "implements",
+              "to": "site-merlinscans"
+            },
+            {
+              "id": "rel-pub-merlinscans",
+              "from": "release-index",
+              "type": "publishes",
+              "to": "ext-merlinscans"
+            }
+          ]
+        },
+        "task_changes": [
+          {
+            "task_id": "T-JURATEMPEST",
+            "before": {
+              "id": "T-JURATEMPEST",
+              "title": "Jura Tempest uzantısını geliştir",
+              "status": "done",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [
+                "ext-juratempest"
+              ],
+              "depends_on": [
+                "T-INIT"
+              ],
+              "decision_ids": [],
+              "acceptance": [
+                "Jura Tempest SSR sayfaları ayrıştırılıyor, bölüm ve AVIF resim akışı sağlandı."
+              ],
+              "evidence": [
+                {
+                  "path": "docs/T-JURATEMPEST.md",
+                  "criterion": 0,
+                  "note": "Jura Tempest uzantısı güncel ontolojiyle doğrulandı.",
+                  "reviewer": "glm+deepseek-kontrolcu",
+                  "sha256": "bb1de6638caf4b0e3bde278d8763f9ae3c7f088e8dd32a72ebb3998e572da875"
+                }
+              ],
+              "input_snapshot": {
+                "sha256": "96ef1d1b0d49245885ae9e56c00717b74a4e06a71784e49dc3621ce4e0527ed5",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-INIT": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "generation": 2,
+              "review_reasons": [],
+              "run_snapshot": {
+                "sha256": "96ef1d1b0d49245885ae9e56c00717b74a4e06a71784e49dc3621ce4e0527ed5",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-INIT": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": {
+                "sha256": "c6e9f56cb00c1ea1083fdebb2c3bd016812310e2ca1a760cbc04fd271bd3c488",
+                "manifest": {
+                  "inputs": [
+                    "ext-juratempest"
+                  ],
+                  "objects": [
+                    {
+                      "id": "ext-juratempest",
+                      "type": "extension_module",
+                      "properties": {
+                        "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                        "version_code": 1
+                      }
+                    }
+                  ],
+                  "object_types": [
+                    {
+                      "id": "extension_module",
+                      "properties": {
+                        "pkg": {
+                          "type": "string",
+                          "required": true,
+                          "enum": null
+                        },
+                        "version_code": {
+                          "type": "integer",
+                          "required": true,
+                          "enum": null
+                        }
+                      }
+                    }
+                  ],
+                  "relation_types": [
+                    {
+                      "id": "implements",
+                      "from_type": "extension_module",
+                      "to_type": "source_site",
+                      "from_min": 1,
+                      "from_max": 1,
+                      "to_min": 0,
+                      "to_max": null,
+                      "impact": "reverse"
+                    },
+                    {
+                      "id": "publishes",
+                      "from_type": "repo_index",
+                      "to_type": "extension_module",
+                      "from_min": 1,
+                      "from_max": null,
+                      "to_min": 1,
+                      "to_max": 1,
+                      "impact": "reverse"
+                    }
+                  ],
+                  "relations": [
+                    {
+                      "id": "rel-impl-juratempest",
+                      "from": "ext-juratempest",
+                      "type": "implements",
+                      "to": "site-juratempest"
+                    }
+                  ],
+                  "files": []
+                }
+              },
+              "support_snapshot": null
+            },
+            "after": {
+              "id": "T-JURATEMPEST",
+              "title": "Jura Tempest uzantısını geliştir",
+              "status": "review",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [
+                "ext-juratempest"
+              ],
+              "depends_on": [
+                "T-INIT"
+              ],
+              "decision_ids": [],
+              "acceptance": [
+                "Jura Tempest SSR sayfaları ayrıştırılıyor, bölüm ve AVIF resim akışı sağlandı."
+              ],
+              "evidence": [],
+              "input_snapshot": null,
+              "generation": 2,
+              "review_reasons": [
+                "object changed: ext-juratempest; object changed: site-juratempest"
+              ],
+              "run_snapshot": {
+                "sha256": "96ef1d1b0d49245885ae9e56c00717b74a4e06a71784e49dc3621ce4e0527ed5",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-INIT": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": null,
+              "support_snapshot": null
+            }
+          },
+          {
+            "task_id": "T-REPO-BUILD",
+            "before": {
+              "id": "T-REPO-BUILD",
+              "title": "Repository indeks ve APK derleme mantığını kur",
+              "status": "done",
+              "object_ids": [
+                "release-index",
+                "ext-juratempest",
+                "ext-mangtto",
+                "ext-orimanga",
+                "ext-golgebahcesi"
+              ],
+              "input_ids": [
+                "ext-juratempest",
+                "ext-mangtto",
+                "ext-orimanga",
+                "ext-golgebahcesi"
+              ],
+              "output_ids": [],
+              "depends_on": [
+                "T-JURATEMPEST",
+                "T-MANGTTO",
+                "T-ORIMANGA",
+                "T-GOLGEBAHCESI"
+              ],
+              "decision_ids": [],
+              "acceptance": [
+                "index.min.json, index.json ve repo.json Tachimanga standartlarında üretildi."
+              ],
+              "evidence": [
+                {
+                  "path": "docs/T-REPO-BUILD.md",
+                  "criterion": 0,
+                  "note": "tools/build_repo.py 5 uzantıyı (JuraTempest, Mangtto, OriManga, GolgeBahcesi, MerlinScans) kapsayacak şekilde güncellendi.",
+                  "reviewer": "glm+deepseek-kontrolcu",
+                  "sha256": "5f3f21c593f067c49ddfad5459d86805dc82240d452b188da7a32ed058c104bd"
+                }
+              ],
+              "input_snapshot": {
+                "sha256": "e7610707ac8db6cbd299017f88d56979dee5cd89e59a7a4a6c186168fa7acd8a",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "ext-golgebahcesi",
+                      "ext-juratempest",
+                      "ext-mangtto",
+                      "ext-orimanga"
+                    ],
+                    "objects": [
+                      {
+                        "id": "ext-golgebahcesi",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-juratempest",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-mangtto",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-orimanga",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "site-golgebahcesi",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "golgebahcesi.com",
+                          "status": "active",
+                          "engine": "nextjs_encrypted"
+                        }
+                      },
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      },
+                      {
+                        "id": "site-mangtto",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangtto.com",
+                          "status": "active",
+                          "engine": "nextjs_api"
+                        }
+                      },
+                      {
+                        "id": "site-orimanga",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "orimanga.net",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "extension_module",
+                        "properties": {
+                          "pkg": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "version_code": {
+                            "type": "integer",
+                            "required": true,
+                            "enum": null
+                          }
+                        }
+                      },
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      },
+                      {
+                        "id": "publishes",
+                        "from_type": "repo_index",
+                        "to_type": "extension_module",
+                        "from_min": 1,
+                        "from_max": null,
+                        "to_min": 1,
+                        "to_max": 1,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "rel-impl-golgebahcesi",
+                        "from": "ext-golgebahcesi",
+                        "type": "implements",
+                        "to": "site-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-impl-juratempest",
+                        "from": "ext-juratempest",
+                        "type": "implements",
+                        "to": "site-juratempest"
+                      },
+                      {
+                        "id": "rel-impl-mangtto",
+                        "from": "ext-mangtto",
+                        "type": "implements",
+                        "to": "site-mangtto"
+                      },
+                      {
+                        "id": "rel-impl-orimanga",
+                        "from": "ext-orimanga",
+                        "type": "implements",
+                        "to": "site-orimanga"
+                      }
+                    ],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-JURATEMPEST": 2,
+                    "T-MANGTTO": 2,
+                    "T-ORIMANGA": 2,
+                    "T-GOLGEBAHCESI": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "generation": 2,
+              "review_reasons": [],
+              "run_snapshot": {
+                "sha256": "e7610707ac8db6cbd299017f88d56979dee5cd89e59a7a4a6c186168fa7acd8a",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "ext-golgebahcesi",
+                      "ext-juratempest",
+                      "ext-mangtto",
+                      "ext-orimanga"
+                    ],
+                    "objects": [
+                      {
+                        "id": "ext-golgebahcesi",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-juratempest",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-mangtto",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-orimanga",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "site-golgebahcesi",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "golgebahcesi.com",
+                          "status": "active",
+                          "engine": "nextjs_encrypted"
+                        }
+                      },
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      },
+                      {
+                        "id": "site-mangtto",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangtto.com",
+                          "status": "active",
+                          "engine": "nextjs_api"
+                        }
+                      },
+                      {
+                        "id": "site-orimanga",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "orimanga.net",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "extension_module",
+                        "properties": {
+                          "pkg": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "version_code": {
+                            "type": "integer",
+                            "required": true,
+                            "enum": null
+                          }
+                        }
+                      },
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      },
+                      {
+                        "id": "publishes",
+                        "from_type": "repo_index",
+                        "to_type": "extension_module",
+                        "from_min": 1,
+                        "from_max": null,
+                        "to_min": 1,
+                        "to_max": 1,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "rel-impl-golgebahcesi",
+                        "from": "ext-golgebahcesi",
+                        "type": "implements",
+                        "to": "site-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-impl-juratempest",
+                        "from": "ext-juratempest",
+                        "type": "implements",
+                        "to": "site-juratempest"
+                      },
+                      {
+                        "id": "rel-impl-mangtto",
+                        "from": "ext-mangtto",
+                        "type": "implements",
+                        "to": "site-mangtto"
+                      },
+                      {
+                        "id": "rel-impl-orimanga",
+                        "from": "ext-orimanga",
+                        "type": "implements",
+                        "to": "site-orimanga"
+                      }
+                    ],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-JURATEMPEST": 2,
+                    "T-MANGTTO": 2,
+                    "T-ORIMANGA": 2,
+                    "T-GOLGEBAHCESI": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": {
+                "sha256": "5be4e3c99f05c10c081b279674e4a4da11ce339c86efcd152c698e0f08b68054",
+                "manifest": {
+                  "inputs": [],
+                  "objects": [],
+                  "object_types": [],
+                  "relation_types": [],
+                  "relations": [],
+                  "files": []
+                }
+              },
+              "support_snapshot": null
+            },
+            "after": {
+              "id": "T-REPO-BUILD",
+              "title": "Repository indeks ve APK derleme mantığını kur",
+              "status": "review",
+              "object_ids": [
+                "release-index",
+                "ext-juratempest",
+                "ext-mangtto",
+                "ext-orimanga",
+                "ext-golgebahcesi"
+              ],
+              "input_ids": [
+                "ext-juratempest",
+                "ext-mangtto",
+                "ext-orimanga",
+                "ext-golgebahcesi"
+              ],
+              "output_ids": [],
+              "depends_on": [
+                "T-JURATEMPEST",
+                "T-MANGTTO",
+                "T-ORIMANGA",
+                "T-GOLGEBAHCESI"
+              ],
+              "decision_ids": [],
+              "acceptance": [
+                "index.min.json, index.json ve repo.json Tachimanga standartlarında üretildi."
+              ],
+              "evidence": [],
+              "input_snapshot": null,
+              "generation": 2,
+              "review_reasons": [
+                "object changed: ext-juratempest"
+              ],
+              "run_snapshot": {
+                "sha256": "e7610707ac8db6cbd299017f88d56979dee5cd89e59a7a4a6c186168fa7acd8a",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "ext-golgebahcesi",
+                      "ext-juratempest",
+                      "ext-mangtto",
+                      "ext-orimanga"
+                    ],
+                    "objects": [
+                      {
+                        "id": "ext-golgebahcesi",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-juratempest",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-mangtto",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-orimanga",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "site-golgebahcesi",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "golgebahcesi.com",
+                          "status": "active",
+                          "engine": "nextjs_encrypted"
+                        }
+                      },
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      },
+                      {
+                        "id": "site-mangtto",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangtto.com",
+                          "status": "active",
+                          "engine": "nextjs_api"
+                        }
+                      },
+                      {
+                        "id": "site-orimanga",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "orimanga.net",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "extension_module",
+                        "properties": {
+                          "pkg": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "version_code": {
+                            "type": "integer",
+                            "required": true,
+                            "enum": null
+                          }
+                        }
+                      },
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      },
+                      {
+                        "id": "publishes",
+                        "from_type": "repo_index",
+                        "to_type": "extension_module",
+                        "from_min": 1,
+                        "from_max": null,
+                        "to_min": 1,
+                        "to_max": 1,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "rel-impl-golgebahcesi",
+                        "from": "ext-golgebahcesi",
+                        "type": "implements",
+                        "to": "site-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-impl-juratempest",
+                        "from": "ext-juratempest",
+                        "type": "implements",
+                        "to": "site-juratempest"
+                      },
+                      {
+                        "id": "rel-impl-mangtto",
+                        "from": "ext-mangtto",
+                        "type": "implements",
+                        "to": "site-mangtto"
+                      },
+                      {
+                        "id": "rel-impl-orimanga",
+                        "from": "ext-orimanga",
+                        "type": "implements",
+                        "to": "site-orimanga"
+                      }
+                    ],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-JURATEMPEST": 2,
+                    "T-MANGTTO": 2,
+                    "T-ORIMANGA": 2,
+                    "T-GOLGEBAHCESI": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": null,
+              "support_snapshot": null
+            }
+          },
+          {
+            "task_id": "T-GITHUB-CI",
+            "before": {
+              "id": "T-GITHUB-CI",
+              "title": "GitHub Actions CI iş akışını ve GitHub repo senkronizasyonunu kur",
+              "status": "done",
+              "object_ids": [
+                "release-index"
+              ],
+              "input_ids": [
+                "release-index"
+              ],
+              "output_ids": [],
+              "depends_on": [
+                "T-REPO-BUILD"
+              ],
+              "decision_ids": [],
+              "acceptance": [
+                "GitHub Actions iş akışı tanımlandı ve GitHub deposuna senkronize edildi."
+              ],
+              "evidence": [
+                {
+                  "path": ".github/workflows/build_release.yml",
+                  "criterion": 0,
+                  "note": "GitHub Actions build_release.yml iş akışı doğrulandı.",
+                  "reviewer": "glm+deepseek-kontrolcu",
+                  "sha256": "8c9d1122c380c28e216511abc9588b74a0651db72249d1758064ea4e52a3d53e"
+                }
+              ],
+              "input_snapshot": {
+                "sha256": "fc7e5b50ec40570f3e733b1cc83fc1998732148463f43675d31ef6b58f6c41bf",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "release-index"
+                    ],
+                    "objects": [
+                      {
+                        "id": "ext-golgebahcesi",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-juratempest",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-mangtto",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-merlinscans",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.merlinscans",
+                          "version_code": 140004
+                        }
+                      },
+                      {
+                        "id": "ext-orimanga",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "release-index",
+                        "type": "repo_index",
+                        "properties": {
+                          "status": "pending"
+                        }
+                      },
+                      {
+                        "id": "site-golgebahcesi",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "golgebahcesi.com",
+                          "status": "active",
+                          "engine": "nextjs_encrypted"
+                        }
+                      },
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      },
+                      {
+                        "id": "site-mangtto",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangtto.com",
+                          "status": "active",
+                          "engine": "nextjs_api"
+                        }
+                      },
+                      {
+                        "id": "site-merlinscans",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "merlinscans.org",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      },
+                      {
+                        "id": "site-orimanga",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "orimanga.net",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "extension_module",
+                        "properties": {
+                          "pkg": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "version_code": {
+                            "type": "integer",
+                            "required": true,
+                            "enum": null
+                          }
+                        }
+                      },
+                      {
+                        "id": "repo_index",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "pending",
+                              "generated",
+                              "published"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      },
+                      {
+                        "id": "publishes",
+                        "from_type": "repo_index",
+                        "to_type": "extension_module",
+                        "from_min": 1,
+                        "from_max": null,
+                        "to_min": 1,
+                        "to_max": 1,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "rel-impl-golgebahcesi",
+                        "from": "ext-golgebahcesi",
+                        "type": "implements",
+                        "to": "site-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-impl-juratempest",
+                        "from": "ext-juratempest",
+                        "type": "implements",
+                        "to": "site-juratempest"
+                      },
+                      {
+                        "id": "rel-impl-mangtto",
+                        "from": "ext-mangtto",
+                        "type": "implements",
+                        "to": "site-mangtto"
+                      },
+                      {
+                        "id": "rel-impl-merlinscans",
+                        "from": "ext-merlinscans",
+                        "type": "implements",
+                        "to": "site-merlinscans"
+                      },
+                      {
+                        "id": "rel-impl-orimanga",
+                        "from": "ext-orimanga",
+                        "type": "implements",
+                        "to": "site-orimanga"
+                      },
+                      {
+                        "id": "rel-pub-golgebahcesi",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-pub-juratempest",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-juratempest"
+                      },
+                      {
+                        "id": "rel-pub-mangtto",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-mangtto"
+                      },
+                      {
+                        "id": "rel-pub-merlinscans",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-merlinscans"
+                      },
+                      {
+                        "id": "rel-pub-orimanga",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-orimanga"
+                      }
+                    ],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-REPO-BUILD": 2,
+                    "T-GOLGEBAHCESI": 2,
+                    "T-JURATEMPEST": 2,
+                    "T-MANGTTO": 2,
+                    "T-MERLINSCANS": 1,
+                    "T-ORIMANGA": 2,
+                    "T-INIT": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "generation": 1,
+              "review_reasons": [],
+              "run_snapshot": {
+                "sha256": "fc7e5b50ec40570f3e733b1cc83fc1998732148463f43675d31ef6b58f6c41bf",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "release-index"
+                    ],
+                    "objects": [
+                      {
+                        "id": "ext-golgebahcesi",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-juratempest",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-mangtto",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-merlinscans",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.merlinscans",
+                          "version_code": 140004
+                        }
+                      },
+                      {
+                        "id": "ext-orimanga",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "release-index",
+                        "type": "repo_index",
+                        "properties": {
+                          "status": "pending"
+                        }
+                      },
+                      {
+                        "id": "site-golgebahcesi",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "golgebahcesi.com",
+                          "status": "active",
+                          "engine": "nextjs_encrypted"
+                        }
+                      },
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      },
+                      {
+                        "id": "site-mangtto",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangtto.com",
+                          "status": "active",
+                          "engine": "nextjs_api"
+                        }
+                      },
+                      {
+                        "id": "site-merlinscans",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "merlinscans.org",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      },
+                      {
+                        "id": "site-orimanga",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "orimanga.net",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "extension_module",
+                        "properties": {
+                          "pkg": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "version_code": {
+                            "type": "integer",
+                            "required": true,
+                            "enum": null
+                          }
+                        }
+                      },
+                      {
+                        "id": "repo_index",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "pending",
+                              "generated",
+                              "published"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      },
+                      {
+                        "id": "publishes",
+                        "from_type": "repo_index",
+                        "to_type": "extension_module",
+                        "from_min": 1,
+                        "from_max": null,
+                        "to_min": 1,
+                        "to_max": 1,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "rel-impl-golgebahcesi",
+                        "from": "ext-golgebahcesi",
+                        "type": "implements",
+                        "to": "site-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-impl-juratempest",
+                        "from": "ext-juratempest",
+                        "type": "implements",
+                        "to": "site-juratempest"
+                      },
+                      {
+                        "id": "rel-impl-mangtto",
+                        "from": "ext-mangtto",
+                        "type": "implements",
+                        "to": "site-mangtto"
+                      },
+                      {
+                        "id": "rel-impl-merlinscans",
+                        "from": "ext-merlinscans",
+                        "type": "implements",
+                        "to": "site-merlinscans"
+                      },
+                      {
+                        "id": "rel-impl-orimanga",
+                        "from": "ext-orimanga",
+                        "type": "implements",
+                        "to": "site-orimanga"
+                      },
+                      {
+                        "id": "rel-pub-golgebahcesi",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-pub-juratempest",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-juratempest"
+                      },
+                      {
+                        "id": "rel-pub-mangtto",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-mangtto"
+                      },
+                      {
+                        "id": "rel-pub-merlinscans",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-merlinscans"
+                      },
+                      {
+                        "id": "rel-pub-orimanga",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-orimanga"
+                      }
+                    ],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-REPO-BUILD": 2,
+                    "T-GOLGEBAHCESI": 2,
+                    "T-JURATEMPEST": 2,
+                    "T-MANGTTO": 2,
+                    "T-MERLINSCANS": 1,
+                    "T-ORIMANGA": 2,
+                    "T-INIT": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": {
+                "sha256": "5be4e3c99f05c10c081b279674e4a4da11ce339c86efcd152c698e0f08b68054",
+                "manifest": {
+                  "inputs": [],
+                  "objects": [],
+                  "object_types": [],
+                  "relation_types": [],
+                  "relations": [],
+                  "files": []
+                }
+              },
+              "support_snapshot": null
+            },
+            "after": {
+              "id": "T-GITHUB-CI",
+              "title": "GitHub Actions CI iş akışını ve GitHub repo senkronizasyonunu kur",
+              "status": "review",
+              "object_ids": [
+                "release-index"
+              ],
+              "input_ids": [
+                "release-index"
+              ],
+              "output_ids": [],
+              "depends_on": [
+                "T-REPO-BUILD"
+              ],
+              "decision_ids": [],
+              "acceptance": [
+                "GitHub Actions iş akışı tanımlandı ve GitHub deposuna senkronize edildi."
+              ],
+              "evidence": [],
+              "input_snapshot": null,
+              "generation": 1,
+              "review_reasons": [
+                "object changed: ext-juratempest → ext-juratempest --rel-pub-juratempest--> release-index"
+              ],
+              "run_snapshot": {
+                "sha256": "fc7e5b50ec40570f3e733b1cc83fc1998732148463f43675d31ef6b58f6c41bf",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "release-index"
+                    ],
+                    "objects": [
+                      {
+                        "id": "ext-golgebahcesi",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.golgebahcesi",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-juratempest",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.juratempest",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-mangtto",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.mangtto",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "ext-merlinscans",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.merlinscans",
+                          "version_code": 140004
+                        }
+                      },
+                      {
+                        "id": "ext-orimanga",
+                        "type": "extension_module",
+                        "properties": {
+                          "pkg": "eu.kanade.tachiyomi.extension.tr.orimanga",
+                          "version_code": 1
+                        }
+                      },
+                      {
+                        "id": "release-index",
+                        "type": "repo_index",
+                        "properties": {
+                          "status": "pending"
+                        }
+                      },
+                      {
+                        "id": "site-golgebahcesi",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "golgebahcesi.com",
+                          "status": "active",
+                          "engine": "nextjs_encrypted"
+                        }
+                      },
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "juratempe.st",
+                          "status": "active",
+                          "engine": "solidstart_ssr"
+                        }
+                      },
+                      {
+                        "id": "site-mangtto",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangtto.com",
+                          "status": "active",
+                          "engine": "nextjs_api"
+                        }
+                      },
+                      {
+                        "id": "site-merlinscans",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "merlinscans.org",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      },
+                      {
+                        "id": "site-orimanga",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "orimanga.net",
+                          "status": "active",
+                          "engine": "wordpress_initmanga"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "extension_module",
+                        "properties": {
+                          "pkg": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "version_code": {
+                            "type": "integer",
+                            "required": true,
+                            "enum": null
+                          }
+                        }
+                      },
+                      {
+                        "id": "repo_index",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "pending",
+                              "generated",
+                              "published"
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      },
+                      {
+                        "id": "publishes",
+                        "from_type": "repo_index",
+                        "to_type": "extension_module",
+                        "from_min": 1,
+                        "from_max": null,
+                        "to_min": 1,
+                        "to_max": 1,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [
+                      {
+                        "id": "rel-impl-golgebahcesi",
+                        "from": "ext-golgebahcesi",
+                        "type": "implements",
+                        "to": "site-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-impl-juratempest",
+                        "from": "ext-juratempest",
+                        "type": "implements",
+                        "to": "site-juratempest"
+                      },
+                      {
+                        "id": "rel-impl-mangtto",
+                        "from": "ext-mangtto",
+                        "type": "implements",
+                        "to": "site-mangtto"
+                      },
+                      {
+                        "id": "rel-impl-merlinscans",
+                        "from": "ext-merlinscans",
+                        "type": "implements",
+                        "to": "site-merlinscans"
+                      },
+                      {
+                        "id": "rel-impl-orimanga",
+                        "from": "ext-orimanga",
+                        "type": "implements",
+                        "to": "site-orimanga"
+                      },
+                      {
+                        "id": "rel-pub-golgebahcesi",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-golgebahcesi"
+                      },
+                      {
+                        "id": "rel-pub-juratempest",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-juratempest"
+                      },
+                      {
+                        "id": "rel-pub-mangtto",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-mangtto"
+                      },
+                      {
+                        "id": "rel-pub-merlinscans",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-merlinscans"
+                      },
+                      {
+                        "id": "rel-pub-orimanga",
+                        "from": "release-index",
+                        "type": "publishes",
+                        "to": "ext-orimanga"
+                      }
+                    ],
+                    "files": []
+                  },
+                  "producer_generations": {
+                    "T-REPO-BUILD": 2,
+                    "T-GOLGEBAHCESI": 2,
+                    "T-JURATEMPEST": 2,
+                    "T-MANGTTO": 2,
+                    "T-MERLINSCANS": 1,
+                    "T-ORIMANGA": 2,
+                    "T-INIT": 2
+                  },
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": null,
+              "support_snapshot": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "revision": 55,
+      "action": "extend_model",
+      "actor": "agent",
+      "reason": "Tempest Manga alan adı değişimi (juratempe.st -> mangatempest.com) ve /api/v1 REST mimarisine geçiş görevi (v1.4.7) ekleniyor.",
+      "change": {
+        "objects": [],
+        "relations": [],
+        "tasks": [
+          {
+            "id": "T-MANGATEMPEST-V147",
+            "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+            "status": "todo",
+            "object_ids": [
+              "site-juratempest",
+              "ext-juratempest"
+            ],
+            "input_ids": [
+              "site-juratempest"
+            ],
+            "output_ids": [],
+            "depends_on": [],
+            "decision_ids": [],
+            "acceptance": [
+              "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+              "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+              "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+            ],
+            "evidence": [],
+            "input_snapshot": null,
+            "run_snapshot": null,
+            "output_snapshot": null,
+            "generation": 0,
+            "review_reasons": []
+          }
+        ],
+        "impact": {
+          "changed_objects": [],
+          "changed_relations": [],
+          "affected_objects": [],
+          "paths": {},
+          "affected_tasks": []
+        },
+        "task_changes": [
+          {
+            "task_id": "T-MANGATEMPEST-V147",
+            "before": null,
+            "after": {
+              "id": "T-MANGATEMPEST-V147",
+              "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+              "status": "todo",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [],
+              "depends_on": [],
+              "decision_ids": [],
+              "acceptance": [
+                "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+                "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+                "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+              ],
+              "evidence": [],
+              "input_snapshot": null,
+              "run_snapshot": null,
+              "output_snapshot": null,
+              "generation": 0,
+              "review_reasons": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "revision": 56,
+      "action": "start_task",
+      "actor": "agent",
+      "reason": "T-MANGATEMPEST-V147 görevi başlatılıyor.",
+      "change": {
+        "task_changes": [
+          {
+            "task_id": "T-MANGATEMPEST-V147",
+            "before": {
+              "id": "T-MANGATEMPEST-V147",
+              "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+              "status": "todo",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [],
+              "depends_on": [],
+              "decision_ids": [],
+              "acceptance": [
+                "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+                "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+                "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+              ],
+              "evidence": [],
+              "input_snapshot": null,
+              "run_snapshot": null,
+              "output_snapshot": null,
+              "generation": 0,
+              "review_reasons": []
+            },
+            "after": {
+              "id": "T-MANGATEMPEST-V147",
+              "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+              "status": "doing",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [],
+              "depends_on": [],
+              "decision_ids": [],
+              "acceptance": [
+                "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+                "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+                "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+              ],
+              "evidence": [],
+              "input_snapshot": null,
+              "run_snapshot": {
+                "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangatempest.com",
+                          "engine": "nextjs_encrypted",
+                          "status": "active"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {},
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": null,
+              "generation": 0,
+              "review_reasons": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "revision": 57,
+      "action": "submit_evidence",
+      "actor": "agent",
+      "reason": "mangatempest.com v1.4.7 geçiş kanıtları ve DeepSeek kontrolcü raporu sunuldu.",
+      "change": {
+        "task_changes": [
+          {
+            "task_id": "T-MANGATEMPEST-V147",
+            "before": {
+              "id": "T-MANGATEMPEST-V147",
+              "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+              "status": "doing",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [],
+              "depends_on": [],
+              "decision_ids": [],
+              "acceptance": [
+                "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+                "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+                "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+              ],
+              "evidence": [],
+              "input_snapshot": null,
+              "run_snapshot": {
+                "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangatempest.com",
+                          "engine": "nextjs_encrypted",
+                          "status": "active"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {},
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": null,
+              "generation": 0,
+              "review_reasons": []
+            },
+            "after": {
+              "id": "T-MANGATEMPEST-V147",
+              "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+              "status": "review",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [],
+              "depends_on": [],
+              "decision_ids": [],
+              "acceptance": [
+                "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+                "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+                "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+              ],
+              "evidence": [
+                {
+                  "path": "src/tr/juratempest/src/eu/kanade/tachiyomi/extension/tr/juratempest/JuraTempest.kt",
+                  "criterion": 0,
+                  "note": "mangatempest.com /api/v1 popüler, son eklenenler, arama ve cursor sayfalama gerçeklemesi",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "13f322534d864df5018e9af86c9a17f53d64afcddd19843601c0ce1542c8fe48"
+                },
+                {
+                  "path": "src/tr/juratempest/src/eu/kanade/tachiyomi/extension/tr/juratempest/JuraTempest.kt",
+                  "criterion": 1,
+                  "note": "Seri detay, bölüm listesi, WebView /read/<slug>/<num> rotaları ve eski /explore/<slug> geri uyumluluğu",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "13f322534d864df5018e9af86c9a17f53d64afcddd19843601c0ce1542c8fe48"
+                },
+                {
+                  "path": "src/tr/juratempest/build.gradle.kts",
+                  "criterion": 2,
+                  "note": "versionCode=140007, versionName=1.4.7 ve güvenli signingConfig",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "7d45c78f43d96d95f09d2cb14068ae777aa6c1c6276c347c0aaf9434da30cadc"
+                },
+                {
+                  "path": "src/tr/juratempest/AndroidManifest.xml",
+                  "criterion": 2,
+                  "note": "tachiyomi.extension.version=1.4.7 ve FQN sınıf bildirimi",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "142b1474d6d2cdc39d988e53ec19a10b02150c1eb234a430548dacdb8325f69e"
+                },
+                {
+                  "path": "tools/build_repo.py",
+                  "criterion": 2,
+                  "note": "juratempest baseUrl=https://mangatempest.com senkronizasyonu",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "9dd937648a8fc76ec2fdd0dd60efa89b422e4e9c157421549aa3528fe9c74dc1"
+                },
+                {
+                  "path": "docs/T-MANGATEMPEST-V147.md",
+                  "criterion": 0,
+                  "note": "Canlı E2E doğrulama raporu (61/61 seri, HTTP 200)",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "05152ac05dcfcfa973cedc2611b3c2034829403d3b02913f5f931d715b98a7ad"
+                },
+                {
+                  "path": "denetim/t-mangatempest-v147-kontrol-raporu.md",
+                  "criterion": 1,
+                  "note": "DeepSeek kontrolcü onayı (PASS)",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "21aa420618b066ed37dc4f63bd0dde069d875da1559da33f1ac3a0f9506ace67"
+                }
+              ],
+              "input_snapshot": {
+                "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangatempest.com",
+                          "engine": "nextjs_encrypted",
+                          "status": "active"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {},
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "run_snapshot": {
+                "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangatempest.com",
+                          "engine": "nextjs_encrypted",
+                          "status": "active"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {},
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": {
+                "sha256": "5be4e3c99f05c10c081b279674e4a4da11ce339c86efcd152c698e0f08b68054",
+                "manifest": {
+                  "inputs": [],
+                  "objects": [],
+                  "object_types": [],
+                  "relation_types": [],
+                  "relations": [],
+                  "files": []
+                }
+              },
+              "generation": 0,
+              "review_reasons": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "revision": 58,
+      "action": "complete_task",
+      "actor": "agent",
+      "reason": "Tüm kabul ölçütleri canlı E2E testleri ve DeepSeek kontrolcü onayıyla doğrulandı.",
+      "change": {
+        "task_changes": [
+          {
+            "task_id": "T-MANGATEMPEST-V147",
+            "before": {
+              "id": "T-MANGATEMPEST-V147",
+              "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+              "status": "review",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [],
+              "depends_on": [],
+              "decision_ids": [],
+              "acceptance": [
+                "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+                "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+                "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+              ],
+              "evidence": [
+                {
+                  "path": "src/tr/juratempest/src/eu/kanade/tachiyomi/extension/tr/juratempest/JuraTempest.kt",
+                  "criterion": 0,
+                  "note": "mangatempest.com /api/v1 popüler, son eklenenler, arama ve cursor sayfalama gerçeklemesi",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "13f322534d864df5018e9af86c9a17f53d64afcddd19843601c0ce1542c8fe48"
+                },
+                {
+                  "path": "src/tr/juratempest/src/eu/kanade/tachiyomi/extension/tr/juratempest/JuraTempest.kt",
+                  "criterion": 1,
+                  "note": "Seri detay, bölüm listesi, WebView /read/<slug>/<num> rotaları ve eski /explore/<slug> geri uyumluluğu",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "13f322534d864df5018e9af86c9a17f53d64afcddd19843601c0ce1542c8fe48"
+                },
+                {
+                  "path": "src/tr/juratempest/build.gradle.kts",
+                  "criterion": 2,
+                  "note": "versionCode=140007, versionName=1.4.7 ve güvenli signingConfig",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "7d45c78f43d96d95f09d2cb14068ae777aa6c1c6276c347c0aaf9434da30cadc"
+                },
+                {
+                  "path": "src/tr/juratempest/AndroidManifest.xml",
+                  "criterion": 2,
+                  "note": "tachiyomi.extension.version=1.4.7 ve FQN sınıf bildirimi",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "142b1474d6d2cdc39d988e53ec19a10b02150c1eb234a430548dacdb8325f69e"
+                },
+                {
+                  "path": "tools/build_repo.py",
+                  "criterion": 2,
+                  "note": "juratempest baseUrl=https://mangatempest.com senkronizasyonu",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "9dd937648a8fc76ec2fdd0dd60efa89b422e4e9c157421549aa3528fe9c74dc1"
+                },
+                {
+                  "path": "docs/T-MANGATEMPEST-V147.md",
+                  "criterion": 0,
+                  "note": "Canlı E2E doğrulama raporu (61/61 seri, HTTP 200)",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "05152ac05dcfcfa973cedc2611b3c2034829403d3b02913f5f931d715b98a7ad"
+                },
+                {
+                  "path": "denetim/t-mangatempest-v147-kontrol-raporu.md",
+                  "criterion": 1,
+                  "note": "DeepSeek kontrolcü onayı (PASS)",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "21aa420618b066ed37dc4f63bd0dde069d875da1559da33f1ac3a0f9506ace67"
+                }
+              ],
+              "input_snapshot": {
+                "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangatempest.com",
+                          "engine": "nextjs_encrypted",
+                          "status": "active"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {},
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "run_snapshot": {
+                "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangatempest.com",
+                          "engine": "nextjs_encrypted",
+                          "status": "active"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {},
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "output_snapshot": {
+                "sha256": "5be4e3c99f05c10c081b279674e4a4da11ce339c86efcd152c698e0f08b68054",
+                "manifest": {
+                  "inputs": [],
+                  "objects": [],
+                  "object_types": [],
+                  "relation_types": [],
+                  "relations": [],
+                  "files": []
+                }
+              },
+              "generation": 0,
+              "review_reasons": []
+            },
+            "after": {
+              "id": "T-MANGATEMPEST-V147",
+              "title": "Tempest Manga uzantısını mangatempest.com /api/v1 mimarisine taşı (v1.4.7)",
+              "status": "done",
+              "object_ids": [
+                "site-juratempest",
+                "ext-juratempest"
+              ],
+              "input_ids": [
+                "site-juratempest"
+              ],
+              "output_ids": [],
+              "depends_on": [],
+              "decision_ids": [],
+              "acceptance": [
+                "baseUrl https://mangatempest.com olarak güncellenmeli; popüler (sort=popular), son eklenenler (sort=latest) ve arama uçları /api/v1/manga üzerinden cursor tabanlı sayfalamayla çalışmalı.",
+                "Seri detay (/manga/<slug>), bölüm listesi (/api/v1/manga/<slug>/chapters) ve okuyucu/WebView rotaları (/read/<slug>/<num>) yeni mimariye uyumlu olmalı; eski juratempe.st (/explore/<slug>) kütüphane girdileriyle geri uyumluluk korunmalı.",
+                "build.gradle.kts, AndroidManifest.xml ve tools/build_repo.py v1.4.7 (140007) ve https://mangatempest.com ile senkronize ve derlenebilir olmalı."
+              ],
+              "evidence": [
+                {
+                  "path": "src/tr/juratempest/src/eu/kanade/tachiyomi/extension/tr/juratempest/JuraTempest.kt",
+                  "criterion": 0,
+                  "note": "mangatempest.com /api/v1 popüler, son eklenenler, arama ve cursor sayfalama gerçeklemesi",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "13f322534d864df5018e9af86c9a17f53d64afcddd19843601c0ce1542c8fe48"
+                },
+                {
+                  "path": "src/tr/juratempest/src/eu/kanade/tachiyomi/extension/tr/juratempest/JuraTempest.kt",
+                  "criterion": 1,
+                  "note": "Seri detay, bölüm listesi, WebView /read/<slug>/<num> rotaları ve eski /explore/<slug> geri uyumluluğu",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "13f322534d864df5018e9af86c9a17f53d64afcddd19843601c0ce1542c8fe48"
+                },
+                {
+                  "path": "src/tr/juratempest/build.gradle.kts",
+                  "criterion": 2,
+                  "note": "versionCode=140007, versionName=1.4.7 ve güvenli signingConfig",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "7d45c78f43d96d95f09d2cb14068ae777aa6c1c6276c347c0aaf9434da30cadc"
+                },
+                {
+                  "path": "src/tr/juratempest/AndroidManifest.xml",
+                  "criterion": 2,
+                  "note": "tachiyomi.extension.version=1.4.7 ve FQN sınıf bildirimi",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "142b1474d6d2cdc39d988e53ec19a10b02150c1eb234a430548dacdb8325f69e"
+                },
+                {
+                  "path": "tools/build_repo.py",
+                  "criterion": 2,
+                  "note": "juratempest baseUrl=https://mangatempest.com senkronizasyonu",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "9dd937648a8fc76ec2fdd0dd60efa89b422e4e9c157421549aa3528fe9c74dc1"
+                },
+                {
+                  "path": "docs/T-MANGATEMPEST-V147.md",
+                  "criterion": 0,
+                  "note": "Canlı E2E doğrulama raporu (61/61 seri, HTTP 200)",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "05152ac05dcfcfa973cedc2611b3c2034829403d3b02913f5f931d715b98a7ad"
+                },
+                {
+                  "path": "denetim/t-mangatempest-v147-kontrol-raporu.md",
+                  "criterion": 1,
+                  "note": "DeepSeek kontrolcü onayı (PASS)",
+                  "reviewer": "deepseek-kontrolcu",
+                  "sha256": "21aa420618b066ed37dc4f63bd0dde069d875da1559da33f1ac3a0f9506ace67"
+                }
+              ],
+              "input_snapshot": {
+                "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangatempest.com",
+                          "engine": "nextjs_encrypted",
+                          "status": "active"
+                        }
+                      }
+                    ],
+                    "object_types": [
+                      {
+                        "id": "source_site",
+                        "properties": {
+                          "domain": {
+                            "type": "string",
+                            "required": true,
+                            "enum": null
+                          },
+                          "status": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "active",
+                              "broken",
+                              "investigating"
+                            ]
+                          },
+                          "engine": {
+                            "type": "string",
+                            "required": true,
+                            "enum": [
+                              "solidstart_ssr",
+                              "nextjs_api",
+                              "wordpress_initmanga",
+                              "nextjs_encrypted"
+                            ]
+                          }
+                        }
+                      }
+                    ],
+                    "relation_types": [
+                      {
+                        "id": "implements",
+                        "from_type": "extension_module",
+                        "to_type": "source_site",
+                        "from_min": 1,
+                        "from_max": 1,
+                        "to_min": 0,
+                        "to_max": null,
+                        "impact": "reverse"
+                      }
+                    ],
+                    "relations": [],
+                    "files": []
+                  },
+                  "producer_generations": {},
+                  "contract": {
+                    "input_fields": {},
+                    "acceptance_rules": [],
+                    "support_groups": []
+                  }
+                }
+              },
+              "run_snapshot": {
+                "sha256": "d79f3f410b7c29b386d25b3c18e99271ff06daa0b2d4e0a9b02f73f293afb5b8",
+                "manifest": {
+                  "graph": {
+                    "inputs": [
+                      "site-juratempest"
+                    ],
+                    "objects": [
+                      {
+                        "id": "site-juratempest",
+                        "type": "source_site",
+                        "properties": {
+                          "domain": "mangatempest.com",
+                          "engine": "nextjs_encrypted",
+                          "status": "active"
                         }
                       }
                     ],

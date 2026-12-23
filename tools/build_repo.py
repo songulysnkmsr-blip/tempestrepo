@@ -76,7 +76,7 @@ EXTENSIONS_META = {
     "juratempest": {
         "name": "Jura Tempest",
         "lang": "tr",
-        "baseUrl": "https://juratempe.st",
+        "baseUrl": "https://mangatempest.com",
         "pkgSuffix": "tr.juratempest",
         "nsfw": 0,
         "class": "eu.kanade.tachiyomi.extension.tr.juratempest.JuraTempest",

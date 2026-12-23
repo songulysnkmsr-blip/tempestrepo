@@ -1,323 +1,433 @@
 package eu.kanade.tachiyomi.extension.tr.juratempest
 
 import eu.kanade.tachiyomi.network.GET
-import eu.kanade.tachiyomi.network.POST
-import eu.kanade.tachiyomi.network.asObservableSuccess
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.Page
 import eu.kanade.tachiyomi.source.model.SChapter
 import eu.kanade.tachiyomi.source.model.SManga
-import eu.kanade.tachiyomi.source.online.ParsedHttpSource
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.decodeFromString
-import kotlinx.serialization.encodeToString
-import kotlinx.serialization.json.Json
+import eu.kanade.tachiyomi.source.online.HttpSource
 import okhttp3.Headers
-import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
-import org.jsoup.Jsoup
-import org.jsoup.nodes.Document
-import org.jsoup.nodes.Element
-import rx.Observable
+import org.json.JSONArray
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.Locale
 import java.util.TimeZone
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
-class JuraTempest : ParsedHttpSource() {
+class JuraTempest : HttpSource() {
 
+    // Kaynak ID'sinin (6705015340834810281) korunması ve mevcut kütüphanenin bozulmaması için isim sabit tutulur.
     override val name = "Jura Tempest"
-    override val baseUrl = "https://juratempe.st"
+
+    override val baseUrl = "https://mangatempest.com"
+
+    private val apiBaseUrl = "$baseUrl/api/v1"
+
     override val lang = "tr"
+
     override val supportsLatest = true
 
-    private val json = Json {
-        ignoreUnknownKeys = true
-        isLenient = true
-        coerceInputValues = true
-    }
+    private val pageCursors = ConcurrentHashMap<String, String>()
 
     override val client: OkHttpClient = network.cloudflareClient.newBuilder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .build()
 
-    // /api/rpc/* is behind a Cloudflare rule that only lets same-origin XHR through.
-    override fun headersBuilder(): Headers.Builder = super.headersBuilder()
-        .add("Referer", "$baseUrl/")
-
-    // ---------- oRPC helper ----------
-
-    private fun rpc(path: String, payload: String = "{}"): Request =
-        POST(
-            "$baseUrl/api/rpc/$path",
-            headers.newBuilder()
-                .add("Origin", baseUrl)
-                .add("Sec-Fetch-Site", "same-origin")
-                .build(),
-            payload.toRequestBody("application/json".toMediaType()),
+    override fun headersBuilder(): Headers.Builder = Headers.Builder()
+        .add(
+            "User-Agent",
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1",
         )
+        .add("Origin", baseUrl)
+        .add("Referer", "$baseUrl/")
+        .add("Accept", "application/json, text/plain, */*")
 
-    private fun arg(name: String, value: String): String =
-        """{"json":{"$name":${json.encodeToString(value)}}}"""
+    // ---------- Listing (Popular / Latest / Search) ----------
 
-    private inline fun <reified T> decode(body: String): T? =
-        runCatching { json.decodeFromString<JtRpc<T>>(body).json }.getOrNull()
+    override fun popularMangaRequest(page: Int): Request =
+        buildMangaListRequest(page = page, sort = "popular", query = "", cursorScope = "popular")
 
-    // ---------- Listing ----------
+    override fun popularMangaParse(response: Response): MangasPage =
+        parseMangaList(response)
 
-    override fun popularMangaRequest(page: Int): Request = GET(baseUrl, headers)
+    override fun latestUpdatesRequest(page: Int): Request =
+        buildMangaListRequest(page = page, sort = "latest", query = "", cursorScope = "latest")
 
-    override fun popularMangaSelector(): String = "a[href^=\"/explore/\"]:has(img)"
+    override fun latestUpdatesParse(response: Response): MangasPage =
+        parseMangaList(response)
 
-    override fun popularMangaFromElement(element: Element): SManga = SManga.create().apply {
-        val href = element.attr("href")
-        url = href.split("/").take(3).joinToString("/")
-        val img = element.selectFirst("img")
-        title = img?.attr("alt")?.takeIf { it.isNotBlank() } ?: element.text().trim()
-        thumbnail_url = img?.absUrl("src")
+    override fun searchMangaRequest(page: Int, query: String, filters: FilterList): Request {
+        val cleanQuery = normalizeSearchQuery(query)
+        val sort = if (cleanQuery.isEmpty()) "popular" else null
+        val scope = "search:${cleanQuery.lowercase(Locale.ROOT)}"
+        return buildMangaListRequest(page = page, sort = sort, query = cleanQuery, cursorScope = scope)
     }
 
-    override fun popularMangaNextPageSelector(): String? = null
+    override fun searchMangaParse(response: Response): MangasPage =
+        parseMangaList(response)
 
-    override fun latestUpdatesRequest(page: Int): Request = rpc("release/latest")
-
-    override fun latestUpdatesParse(response: Response): MangasPage {
-        val releases = decode<List<JtReleaseItem>>(response.body?.string().orEmpty()).orEmpty()
-        val mangas = releases
-            .mapNotNull { it.chapter.manga.takeIf { m -> m.slug.isNotBlank() } }
-            .distinctBy { it.slug }
-            .map { it.toSManga() }
-        return MangasPage(mangas, false)
-    }
-
-    override fun latestUpdatesSelector(): String = throw UnsupportedOperationException()
-    override fun latestUpdatesFromElement(element: Element): SManga = throw UnsupportedOperationException()
-    override fun latestUpdatesNextPageSelector(): String? = null
-
-    override fun searchMangaRequest(page: Int, query: String, filters: FilterList): Request =
-        popularMangaRequest(page)
-
-    override fun fetchSearchManga(page: Int, query: String, filters: FilterList): Observable<MangasPage> {
-        return client.newCall(searchMangaRequest(page, query, filters))
-            .asObservableSuccess()
-            .map { response ->
-                val document = Jsoup.parse(response.body?.string().orEmpty(), baseUrl)
-                val q = query.lowercase().trim()
-                val mangas = document.select(popularMangaSelector())
-                    .map { popularMangaFromElement(it) }
-                    .distinctBy { it.url }
-
-                val filtered = if (q.isNotEmpty()) {
-                    mangas.filter { it.title.lowercase().contains(q) }
-                } else {
-                    mangas
+    private fun buildMangaListRequest(
+        page: Int,
+        sort: String?,
+        query: String,
+        cursorScope: String,
+    ): Request {
+        if (page <= 1) {
+            val iter = pageCursors.keys.iterator()
+            while (iter.hasNext()) {
+                if (iter.next().startsWith("$cursorScope|")) {
+                    iter.remove()
                 }
-                MangasPage(filtered, false)
             }
+        }
+
+        val urlBuilder = "$apiBaseUrl/manga".toHttpUrl().newBuilder()
+            .addQueryParameter("limit", LIST_PAGE_SIZE.toString())
+
+        if (!sort.isNullOrBlank()) {
+            urlBuilder.addQueryParameter("sort", sort)
+        }
+        if (query.isNotBlank()) {
+            urlBuilder.addQueryParameter("q", query)
+        }
+
+        if (page > 1) {
+            val cursor = pageCursors["$cursorScope|$page"]
+            if (cursor.isNullOrBlank()) {
+                urlBuilder.fragment("missing|$cursorScope|$page")
+                return GET(urlBuilder.build().toString(), headers)
+            }
+            urlBuilder.addQueryParameter("cursor", cursor)
+        }
+
+        urlBuilder.fragment("ok|$cursorScope|$page")
+        return GET(urlBuilder.build().toString(), headers)
     }
 
-    override fun searchMangaSelector(): String = throw UnsupportedOperationException()
-    override fun searchMangaFromElement(element: Element): SManga = throw UnsupportedOperationException()
-    override fun searchMangaNextPageSelector(): String? = null
+    private fun parseMangaList(response: Response): MangasPage {
+        val fragment = response.request.url.fragment.orEmpty()
+        if (fragment.startsWith("missing|")) {
+            return MangasPage(emptyList(), false)
+        }
 
-    // ---------- Details ----------
+        val body = response.body?.string().orEmpty().trim()
+        if (body.isEmpty() || !body.startsWith("{")) {
+            return MangasPage(emptyList(), false)
+        }
+
+        val json = JSONObject(body)
+        val items = json.optJSONArray("items") ?: JSONArray()
+        val mangas = mutableListOf<SManga>()
+
+        for (i in 0 until items.length()) {
+            val obj = items.optJSONObject(i) ?: continue
+            val slug = obj.optString("slug").trim()
+            if (slug.isBlank()) continue
+
+            val manga = SManga.create().apply {
+                url = "/manga/$slug"
+                title = obj.optString("title").trim()
+                thumbnail_url = resolveUrl(obj.optString("coverUrl"))
+            }
+            mangas.add(manga)
+        }
+
+        val nextCursor = if (json.isNull("nextCursor")) "" else json.optString("nextCursor").trim()
+        val hasNextPage = nextCursor.isNotBlank() && mangas.isNotEmpty()
+
+        if (hasNextPage && fragment.startsWith("ok|")) {
+            val lastPipe = fragment.lastIndexOf('|')
+            if (lastPipe > 3) {
+                val scope = fragment.substring(3, lastPipe)
+                val currentPage = fragment.substring(lastPipe + 1).toIntOrNull() ?: 1
+                pageCursors["$scope|${currentPage + 1}"] = nextCursor
+            }
+        }
+
+        return MangasPage(mangas, hasNextPage)
+    }
+
+    // ---------- Manga Details ----------
+
+    override fun getMangaUrl(manga: SManga): String = "$baseUrl/manga/${slugOf(manga.url)}"
 
     override fun mangaDetailsRequest(manga: SManga): Request =
-        rpc("manga/bySlug", arg("slug", slugOf(manga.url)))
+        GET("$apiBaseUrl/manga/${slugOf(manga.url)}", headers)
 
     override fun mangaDetailsParse(response: Response): SManga {
-        val result = SManga.create()
-        val data = decode<JtManga>(response.body?.string().orEmpty())
-        if (data == null) {
-            result.initialized = true
-            return result
-        }
-        result.title = data.titleTr.ifBlank { data.titleEn }
-        result.thumbnail_url = data.coverImageUrl.takeIf { it.isNotBlank() }
-        result.description = data.description.ifBlank { data.synopsis }
-        result.genre = data.genres.joinToString(", ") { it.name }
-        result.author = data.writers.joinToString(", ") { it.name }.takeIf { it.isNotBlank() }
-        result.artist = data.artists.joinToString(", ") { it.name }.takeIf { it.isNotBlank() }
-        result.status = when (data.seriesStatus) {
-            "ONGOING" -> SManga.ONGOING
-            "COMPLETED" -> SManga.COMPLETED
-            "HIATUS" -> SManga.ON_HIATUS
-            "CANCELLED" -> SManga.CANCELLED
-            else -> SManga.UNKNOWN
-        }
-        result.initialized = true
-        return result
-    }
+        val obj = JSONObject(response.body?.string().orEmpty())
+        return SManga.create().apply {
+            val slug = obj.optString("slug").trim()
+            if (slug.isNotBlank()) {
+                url = "/manga/$slug"
+            }
+            title = obj.optString("title").trim()
+            thumbnail_url = resolveUrl(obj.optString("coverUrl"))
 
-    override fun mangaDetailsParse(document: Document): SManga = throw UnsupportedOperationException()
-
-    // ---------- Chapters ----------
-    // Sayfa yalnızca son 10 bölümü SSR ile basıyor; tamamı oRPC'den gelir.
-
-    override fun chapterListRequest(manga: SManga): Request {
-        val slug = slugOf(manga.url)
-        return rpc("chapter/byMangaSlug?slug=$slug", arg("slug", slug))
-    }
-
-    override fun chapterListParse(response: Response): List<SChapter> {
-        val body = response.body?.string().orEmpty()
-        val slug = response.request.url.queryParameter("slug").orEmpty()
-
-        val chapters = decode<List<JtChapter>>(body).orEmpty()
-        if (chapters.isNotEmpty()) {
-            return chapters
-                .filter { it.slug.isNotBlank() }
-                .map {
-                    SChapter.create().apply {
-                        url = "$slug/${it.slug}"
-                        name = it.title.ifBlank { "Bölüm ${it.number.trimNumber()}" }
-                        chapter_number = it.number
-                        date_upload = parseDate(it.createdAt)
+            val desc = if (obj.isNull("description")) "" else obj.optString("description").trim()
+            val altList = mutableListOf<String>()
+            val altArr = obj.optJSONArray("altTitles")
+            if (altArr != null) {
+                for (i in 0 until altArr.length()) {
+                    val alt = altArr.optString(i).trim()
+                    if (alt.isNotBlank() && alt != "null") {
+                        altList.add(alt)
                     }
                 }
-                .distinctBy { it.url }
-                .sortedByDescending { it.chapter_number }
-        }
+            }
+            description = buildString {
+                if (desc.isNotBlank()) append(desc)
+                if (altList.isNotEmpty()) {
+                    if (isNotEmpty()) append("\n\n")
+                    append("Alternatif İsimler: ")
+                    append(altList.joinToString(", "))
+                }
+            }.takeIf { it.isNotBlank() }
 
-        // oRPC erişilemezse SSR satırlarına düş.
-        return Jsoup.parse(body)
-            .select("a[href^=\"/explore/$slug/\"]")
-            .map { chapterFromElement(it) }
-            .distinctBy { it.url }
-            .sortedByDescending { it.chapter_number }
+            author = obj.optString("author").trim().takeIf { it.isNotBlank() && it != "null" }
+            artist = obj.optString("artist").trim().takeIf { it.isNotBlank() && it != "null" } ?: author
+
+            val genresList = mutableListOf<String>()
+            val genresArr = obj.optJSONArray("genres")
+            if (genresArr != null) {
+                for (i in 0 until genresArr.length()) {
+                    val item = genresArr.opt(i)
+                    val g = when (item) {
+                        is JSONObject -> item.optString("name").ifBlank { item.optString("slug") }
+                        is String -> item
+                        else -> ""
+                    }.trim()
+                    if (g.isNotBlank() && g != "null") {
+                        genresList.add(g)
+                    }
+                }
+            }
+
+            val kind = if (obj.isNull("kind")) "" else obj.optString("kind").trim()
+            if (kind.isNotBlank()) {
+                genresList.add(kind.lowercase().replaceFirstChar { it.uppercase() })
+            }
+
+            val demographic = if (obj.isNull("demographic")) "" else obj.optString("demographic").trim()
+            if (demographic.isNotBlank()) {
+                genresList.add(demographic.lowercase().replaceFirstChar { it.uppercase() })
+            }
+
+            genre = genresList.distinct().joinToString(", ").takeIf { it.isNotBlank() }
+
+            status = when (obj.optString("status").trim().lowercase(Locale.ROOT)) {
+                "ongoing" -> SManga.ONGOING
+                "completed" -> SManga.COMPLETED
+                "hiatus" -> SManga.ON_HIATUS
+                "cancelled", "dropped" -> SManga.CANCELLED
+                else -> SManga.UNKNOWN
+            }
+            initialized = true
+        }
     }
 
-    override fun chapterListSelector(): String = "a[href^=\"/explore/\"]"
+    // ---------- Chapters ----------
 
-    override fun chapterFromElement(element: Element): SChapter = SChapter.create().apply {
-        val href = element.attr("href")
-        url = href.trimStart('/').substringAfter("explore/")
-        name = element.text().trim().ifBlank { "Bölüm" }
-        chapter_number = Regex("([0-9]+(?:\\.[0-9]+)?)").find(name)
-            ?.groupValues?.get(1)?.toFloatOrNull() ?: -1f
+    override fun chapterListRequest(manga: SManga): Request =
+        GET("$apiBaseUrl/manga/${slugOf(manga.url)}/chapters", headers)
+
+    override fun chapterListParse(response: Response): List<SChapter> {
+        val segments = response.request.url.pathSegments
+        val mangaIdx = segments.indexOf("manga")
+        val mangaSlug = if (mangaIdx >= 0 && mangaIdx + 1 < segments.size) segments[mangaIdx + 1] else ""
+
+        val arr = JSONArray(response.body?.string().orEmpty())
+        val chapters = mutableListOf<SChapter>()
+        val offsetDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.ROOT)
+        val utcDateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.ROOT).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
+
+        for (i in 0 until arr.length()) {
+            val ch = arr.optJSONObject(i) ?: continue
+            val chapterId = ch.optLong("id", -1L)
+            if (chapterId <= 0L || mangaSlug.isBlank()) continue
+
+            val numObj = ch.optDouble("number", 0.0)
+            val numStr = formatNumber(numObj)
+            val rawTitle = if (ch.isNull("title")) "" else ch.optString("title").trim()
+
+            val chapter = SChapter.create().apply {
+                // /<mangaSlug>/<chapterNumber>/<chapterId>
+                url = "/$mangaSlug/$numStr/$chapterId"
+                name = when {
+                    rawTitle.isBlank() -> "Bölüm $numStr"
+                    rawTitle.startsWith("Bölüm", ignoreCase = true) -> rawTitle
+                    else -> "Bölüm $numStr - $rawTitle"
+                }
+                chapter_number = numObj.toFloat()
+                date_upload = parseIsoDate(ch.optString("publishedAt"), offsetDateFormat, utcDateFormat)
+            }
+            chapters.add(chapter)
+        }
+
+        return chapters.sortedByDescending { it.chapter_number }
+    }
+
+    override fun getChapterUrl(chapter: SChapter): String {
+        val parts = chapter.url.trim('/').split('/').filter { it.isNotBlank() }
+        return when {
+            parts.size >= 3 && parts[0] == "read" -> "$baseUrl/read/${parts[1]}/${parts[2]}"
+            parts.size >= 2 -> {
+                val series = parts[0]
+                val rawNum = parts[1]
+                val cleanNum = extractChapterNumberStr(rawNum)
+                "$baseUrl/read/$series/$cleanNum"
+            }
+            else -> baseUrl
+        }
     }
 
     // ---------- Pages ----------
 
     override fun pageListRequest(chapter: SChapter): Request {
-        val parts = chapter.url.trim('/').split("/")
-        val mangaSlug = parts.getOrNull(0).orEmpty()
-        val chapterSlug = parts.getOrNull(1).orEmpty()
-        val payload = """{"json":{"mangaSlug":${json.encodeToString(mangaSlug)},""" +
-            """"chapterSlug":${json.encodeToString(chapterSlug)}}}"""
-        return rpc("release/byChapterSlug", payload)
+        val parts = chapter.url.trim('/').split('/').filter { it.isNotBlank() }
+        val lastPart = parts.lastOrNull().orEmpty()
+
+        if (parts.size >= 3 && lastPart.isNotEmpty() && lastPart.all { it.isDigit() }) {
+            return GET("$apiBaseUrl/chapters/$lastPart", headers)
+        }
+
+        // Eski juratempe.st kayıtlı bölümler için geri uyumluluk (<mangaSlug>/<bolum-X>)
+        val series = parts.firstOrNull().orEmpty()
+        val legacyNum = extractChapterNumberStr(lastPart)
+        return GET("$apiBaseUrl/manga/$series/chapters#legacyNum=$legacyNum", headers)
     }
 
     override fun pageListParse(response: Response): List<Page> {
-        val body = response.body?.string().orEmpty()
-        val releases = decode<List<JtRelease>>(body).orEmpty()
-        val pages = releases
-            .flatMap { it.pages }
-            .sortedBy { it.number }
-            .mapNotNull { it.imageUrl.takeIf(String::isNotBlank) }
+        val rawBody = response.body?.string().orEmpty().trim()
+        if (rawBody.isEmpty()) return emptyList()
 
-        if (pages.isNotEmpty()) {
-            return pages.mapIndexed { index, url -> Page(index, "", url) }
+        val json = if (rawBody.startsWith("[")) {
+            val legacyNum = response.request.url.fragment
+                ?.substringAfter("legacyNum=", "")
+                .orEmpty()
+            val arr = JSONArray(rawBody)
+            var matchedId = -1L
+            for (i in 0 until arr.length()) {
+                val ch = arr.optJSONObject(i) ?: continue
+                if (formatNumber(ch.optDouble("number", -1.0)) == legacyNum) {
+                    matchedId = ch.optLong("id", -1L)
+                    break
+                }
+            }
+            if (matchedId <= 0L) return emptyList()
+            client.newCall(GET("$apiBaseUrl/chapters/$matchedId", headers)).execute().use { detailRes ->
+                val detailBody = detailRes.body?.string().orEmpty().trim()
+                if (!detailRes.isSuccessful || !detailBody.startsWith("{")) return emptyList()
+                JSONObject(detailBody)
+            }
+        } else {
+            JSONObject(rawBody)
         }
 
-        return Jsoup.parse(body).select("img[src*=\"cdn.juratempe.st\"]")
-            .mapIndexed { index, element -> Page(index, "", element.absUrl("src")) }
+        val mangaSlug = json.optString("mangaSlug").trim()
+        val numStr = formatNumber(json.optDouble("number", 0.0))
+        val encrypted = json.optBoolean("encrypted", false)
+        val pagesArr = json.optJSONArray("pages") ?: JSONArray()
+
+        if (!encrypted) {
+            val pages = mutableListOf<Page>()
+            for (i in 0 until pagesArr.length()) {
+                val pageObj = pagesArr.optJSONObject(i) ?: continue
+                val segments = pageObj.optJSONArray("segments")
+                if (segments != null && segments.length() > 0) {
+                    for (j in 0 until segments.length()) {
+                        val segObj = segments.optJSONObject(j) ?: continue
+                        val segUrl = resolveUrl(segObj.optString("url")) ?: continue
+                        pages.add(Page(pages.size, "", segUrl))
+                    }
+                } else {
+                    val pageUrl = resolveUrl(pageObj.optString("url")) ?: continue
+                    pages.add(Page(pages.size, "", pageUrl))
+                }
+            }
+            if (pages.isNotEmpty()) return pages
+        }
+
+        if (encrypted) {
+            val webViewUrl = if (mangaSlug.isNotBlank()) {
+                "$baseUrl/read/$mangaSlug/$numStr"
+            } else {
+                baseUrl
+            }
+            throw Exception(
+                "Bu bölüm site tarafından şifrelenmiştir (Cloudflare Turnstile + DRM). Sağ üstteki WebView (Dünya) simgesine dokunarak doğrudan okuyabilirsiniz: $webViewUrl",
+            )
+        }
+
+        return emptyList()
     }
 
-    override fun pageListParse(document: Document): List<Page> = throw UnsupportedOperationException()
-
-    override fun imageUrlParse(document: Document): String = throw UnsupportedOperationException()
-}
-
-private const val MIN_QUERY_LENGTH = 3
-private const val SEARCH_LIMIT = 50
-
-private fun explorePath(href: String): String {
-    val parts = href.split("/").filter { it.isNotBlank() }.take(2)
-    return if (parts.isEmpty()) href else "/" + parts.joinToString("/")
-}
-
-private fun slugOf(url: String): String = url.trim('/').substringAfterLast('/')
-
-private fun Float.trimNumber(): String =
-    if (this % 1.0f == 0.0f) toInt().toString() else toString()
-
-private fun parseDate(raw: String): Long {
-    if (raw.isBlank()) return 0L
-    val normalized = raw.replace(Regex("\\.\\d+"), "")
-    val formats = listOf(
-        "yyyy-MM-dd'T'HH:mm:ssXXX",
-        "yyyy-MM-dd'T'HH:mm:ss",
-        "yyyy-MM-dd",
-    )
-    for (pattern in formats) {
-        val parsed = runCatching {
-            SimpleDateFormat(pattern, Locale.ROOT)
-                .apply { timeZone = TimeZone.getTimeZone("UTC") }
-                .parse(normalized)
-        }.getOrNull()
-        if (parsed != null) return parsed.time
+    override fun imageUrlParse(response: Response): String {
+        throw UnsupportedOperationException("Not used.")
     }
-    return 0L
+
+    // ---------- Helpers ----------
+
+    private fun resolveUrl(raw: String): String? {
+        val clean = raw.trim()
+        if (clean.isEmpty() || clean == "null") return null
+        return when {
+            clean.startsWith("http://") || clean.startsWith("https://") -> clean
+            clean.startsWith("/") -> "$baseUrl$clean"
+            else -> "$baseUrl/$clean"
+        }
+    }
+
+    private fun slugOf(url: String): String =
+        url.trim().trim('/').substringBefore('?').substringBefore('#').substringAfterLast('/')
+
+    private fun normalizeSearchQuery(query: String): String {
+        val trimmed = query.trim()
+        if (trimmed.contains("/manga/")) {
+            return trimmed.substringAfter("/manga/").trim('/').substringBefore('/').replace('-', ' ')
+        }
+        return trimmed
+    }
+
+    private fun formatNumber(num: Double): String =
+        if (num % 1.0 == 0.0) num.toLong().toString() else num.toString()
+
+    private fun extractChapterNumberStr(raw: String): String {
+        val trimmed = raw.trim()
+        if (trimmed.toDoubleOrNull() != null) return trimmed
+        return Regex("([0-9]+(?:\\.[0-9]+)?)").find(trimmed)?.groupValues?.get(1) ?: trimmed
+    }
+
+    private fun parseIsoDate(
+        raw: String,
+        offsetFormat: SimpleDateFormat,
+        utcFormat: SimpleDateFormat,
+    ): Long {
+        val clean = raw.trim()
+        if (clean.isEmpty() || clean == "null") return 0L
+        val normalized = clean.replace(FRACTIONAL_SECONDS_REGEX, "")
+        try {
+            val parsed = offsetFormat.parse(normalized)
+            if (parsed != null) return parsed.time
+        } catch (_: Exception) {
+        }
+        return try {
+            val timestamp = if (normalized.length >= 19) normalized.substring(0, 19) else normalized
+            utcFormat.parse(timestamp)?.time ?: 0L
+        } catch (_: Exception) {
+            0L
+        }
+    }
 }
 
-private fun JtManga.toSManga(): SManga = SManga.create().apply {
-    url = "/explore/$slug"
-    title = titleTr.ifBlank { titleEn }
-    thumbnail_url = coverImageUrl.takeIf { it.isNotBlank() }
-}
-
-@Serializable
-private class JtRpc<T>(val json: T)
-
-@Serializable
-private class JtNamed(val name: String = "")
-
-@Serializable
-private class JtManga(
-    val slug: String = "",
-    val titleTr: String = "",
-    val titleEn: String = "",
-    val description: String = "",
-    val synopsis: String = "",
-    val seriesStatus: String = "",
-    val coverImageUrl: String = "",
-    val genres: List<JtNamed> = emptyList(),
-    val writers: List<JtNamed> = emptyList(),
-    val artists: List<JtNamed> = emptyList(),
-)
-
-@Serializable
-private class JtSearchResult(
-    val hits: List<JtManga> = emptyList(),
-    val estimatedTotalHits: Int = 0,
-)
-
-@Serializable
-private class JtChapter(
-    val slug: String = "",
-    val number: Float = -1f,
-    val title: String = "",
-    val createdAt: String = "",
-)
-
-@Serializable
-private class JtLatestChapter(
-    val slug: String = "",
-    val number: Float = 0f,
-    val manga: JtManga = JtManga(),
-)
-
-@Serializable
-private class JtReleaseItem(val chapter: JtLatestChapter = JtLatestChapter())
-
-@Serializable
-private class JtReleasePage(val number: Int = 0, val imageUrl: String = "")
-
-@Serializable
-private class JtRelease(val pages: List<JtReleasePage> = emptyList())
+private const val LIST_PAGE_SIZE = 50
+private val FRACTIONAL_SECONDS_REGEX = Regex("\\.\\d+")

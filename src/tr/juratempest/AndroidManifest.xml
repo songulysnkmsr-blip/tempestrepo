@@ -12,10 +12,10 @@
             android:value="Jura Tempest" />
         <meta-data
             android:name="tachiyomi.extension.class"
-            android:value=".JuraTempest" />
+            android:value="eu.kanade.tachiyomi.extension.tr.juratempest.JuraTempest" />
         <meta-data
             android:name="tachiyomi.extension.version"
-            android:value="1.4.6" />
+            android:value="1.4.7" />
         <meta-data
             android:name="tachiyomi.extension.nsfw"
             android:value="0" />
