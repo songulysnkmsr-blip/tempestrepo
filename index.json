@@ -32,20 +32,20 @@
         "name": "Jura Tempest",
         "packageName": "eu.kanade.tachiyomi.extension.tr.juratempest",
         "resources": {
-          "apkUrl": "https://raw.githubusercontent.com/songulysnkmsr-blip/tempestrepo/repo/apk/tachiyomi-tr.juratempest-v1.4.6.apk",
+          "apkUrl": "https://raw.githubusercontent.com/songulysnkmsr-blip/tempestrepo/repo/apk/tachiyomi-tr.juratempest-v1.4.7.apk",
           "iconUrl": "https://raw.githubusercontent.com/songulysnkmsr-blip/tempestrepo/repo/icon/eu.kanade.tachiyomi.extension.tr.juratempest.png",
-          "jarUrl": "https://raw.githubusercontent.com/songulysnkmsr-blip/tempestrepo/repo/jar/tachiyomi-tr.juratempest-v1.4.6.jar"
+          "jarUrl": "https://raw.githubusercontent.com/songulysnkmsr-blip/tempestrepo/repo/jar/tachiyomi-tr.juratempest-v1.4.7.jar"
         },
         "extensionLib": "1.4",
-        "versionCode": "140006",
-        "versionName": "1.4.6",
+        "versionCode": "140007",
+        "versionName": "1.4.7",
         "contentWarning": "CONTENT_WARNING_SAFE",
         "sources": [
           {
             "id": "6705015340834810281",
             "name": "Jura Tempest",
             "language": "tr",
-            "homeUrl": "https://juratempe.st"
+            "homeUrl": "https://mangatempest.com"
           }
         ]
       },
